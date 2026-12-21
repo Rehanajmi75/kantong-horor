@@ -59,6 +59,7 @@ Status serah terima ditulis di bagian Serah Terima pada `epXX_produksi.md`:
 | Status | Artinya | Yang mengubah |
 | --- | --- | --- |
 | `BELUM` | Naskah belum LOCKED | - |
+| `SIAP DIPRODUKSI` | Naskah sudah LOCKED, boleh diambil Gemini | Claude |
 | `PROSES` | Gemini sedang mengerjakan Modul B | Gemini |
 | `VIDEO SIAP` | `epXX_final.mp4`, narasi, `.srt` dan `jeda.txt` sudah ada di Drive | Gemini |
 | `DICEK` | Claude sudah memeriksa video final terhadap Modul B bagian 6, menunggu persetujuan tayang Raihan | Claude |
@@ -70,12 +71,12 @@ Kalau ada masalah, status dikembalikan ke tahap sebelumnya dengan catatan di Cat
 
 ## 3. Naskah dan Usulan Suara (Claude)
 
-1. Claude menulis `epXX_naskah.md` sesuai Modul A. Setelah Raihan setuju, statusnya diubah menjadi `LOCKED`.
+1. Claude menulis `epXX_naskah.md` sesuai Modul A. Setelah Raihan setuju, statusnya diubah menjadi `LOCKED`, lalu Claude membuat `epXX_produksi.md` dari template dengan status serah terima `SIAP DIPRODUKSI`.
 2. Claude menulis `epXX_suara.md`: usulan ambience dan efek yang ditautkan ke baris naskah. Gemini boleh memakainya sebagai acuan saat mencampur audio.
 
 ## 4. Produksi Video Final (Gemini)
 
-1. Gemini mengambil episode dengan naskah `LOCKED` dan mengubah status serah terima menjadi `PROSES`.
+1. Gemini mengambil episode dengan naskah `LOCKED` dan status serah terima `SIAP DIPRODUKSI`, lalu mengubahnya menjadi `PROSES`.
 2. Gemini membuat narasi dengan TTS bawaannya sesuai Standar Suara Narator di Modul B tahap 1, lalu menyimpan `epXX_narasi.wav`, `epXX_narasi.srt` dan `epXX_jeda.txt` di folder Drive episode.
 3. Gemini mengerjakan tahap 2–6 Modul B. Jumlah cutscene mengikuti narasi dan jedanya, tidak dipatok. Ambience dan efek dicampur di bawah narasi.
 4. Gemini mengisi sheet `epXX_produksi.md` (suara narator, peta CS, kategori HERO/ATMOSFER, prompt HERO, subtitle).

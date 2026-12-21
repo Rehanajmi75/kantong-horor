@@ -21,7 +21,7 @@
 
 ## Serah Terima
 <!-- Bagian tambahan dari docs/alur-serah-terima.md, bukan bagian template Modul B -->
-- Status: BELUM  <!-- BELUM / PROSES / VIDEO SIAP / DICEK / TERBIT -->
+- Status: BELUM  <!-- BELUM / SIAP DIPRODUKSI / PROSES / VIDEO SIAP / DICEK / TERBIT -->
 - Folder Drive: [link folder kantong-horor/epXX/]
 - Narasi: [link epXX_narasi.wav di Drive, diisi Gemini]
 - Waktu Kalimat: [link epXX_jeda.txt dan epXX_narasi.srt di Drive, diisi Gemini]

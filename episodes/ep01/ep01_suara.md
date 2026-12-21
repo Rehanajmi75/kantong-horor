@@ -2,7 +2,7 @@
 
 <!-- Usulan dari Claude. Untuk sementara Gemini yang membuat dan mencampur ambience dan efek, dan boleh memakai daftar ini sebagai acuan. -->
 
-- Sumber Naskah: `ep01_naskah.md` (DRAFT, menunggu LOCKED)
+- Sumber Naskah: `ep01_naskah.md` (LOCKED)
 - Narasi: `ep01_narasi.wav` dari TTS Gemini (durasi: belum dibuat)
 - Waktu Kalimat: `ep01_jeda.txt` dari Gemini (patokan detik efek)
 - Folder Drive: `kantong-horor/ep01/suara/`

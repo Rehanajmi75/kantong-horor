@@ -1,6 +1,6 @@
 # Horor Nusantara Ep 01: Palasik (Sumatera Barat)
 
-- Status: DRAFT  <!-- ubah ke LOCKED jika sudah siap masuk Modul B -->
+- Status: LOCKED  <!-- dikunci Raihan 22 Des 2026; isi narasi tidak diubah tanpa persetujuan Raihan -->
 - Tema / Emosi Utama: mencekam, misterius, tenang di akhir
 - Nada Suara TTS: perempuan Indonesia, pelan, rendah, setengah berbisik (Standar Suara Narator, Modul B tahap 1)
 - Perkiraan Panjang: ~75–90 detik / ~185 kata (dengan jeda antar adegan), ditambah jeda antar adegan
