@@ -3,3 +3,13 @@ node_modules/
 frames/
 parts/
 .DS_Store
+# media hasil produksi disimpan di Google Drive, bukan di repo
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.m4a
+*.png
+*.jpg
+*.jpeg
+*.webp
