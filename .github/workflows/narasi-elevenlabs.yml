@@ -1,4 +1,7 @@
-name: Narasi ElevenLabs
+name: Narasi ElevenLabs (tidak dipakai untuk sementara)
+
+# TIDAK DIPAKAI UNTUK SEMENTARA: narasi dibuat Gemini dengan TTS bawaannya
+# (keputusan Raihan 22 Des 2026). Workflow disimpan untuk dipakai lagi nanti.
 
 # Dijalankan manual. Membaca episodes/epXX/epXX_naskah.md dan membuat narasi
 # WAV 44,1 kHz sebagai artifact. Mode penuh juga membuat epXX_narasi.srt dan

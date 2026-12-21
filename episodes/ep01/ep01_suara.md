@@ -1,10 +1,10 @@
 # Daftar Suara — Horor Nusantara Ep 01: Palasik (Sumatera Barat)
 
-<!-- Diisi Claude. Ambience dan efek dipasang Claude saat mixing final, bukan oleh Gemini. -->
+<!-- Usulan dari Claude. Untuk sementara Gemini yang membuat dan mencampur ambience dan efek, dan boleh memakai daftar ini sebagai acuan. -->
 
 - Sumber Naskah: `ep01_naskah.md` (DRAFT, menunggu LOCKED)
-- Narasi: `ep01_narasi.wav` (durasi: belum dibuat)
-- Waktu Kalimat: `ep01_jeda.txt` (patokan detik efek)
+- Narasi: `ep01_narasi.wav` dari TTS Gemini (durasi: belum dibuat)
+- Waktu Kalimat: `ep01_jeda.txt` dari Gemini (patokan detik efek)
 - Folder Drive: `kantong-horor/ep01/suara/`
 - Status daftar: rencana. Belum ada suara yang diunduh atau dibuat. Kolom detik, file, sumber dan lisensi diisi setelah narasi final ada.
 

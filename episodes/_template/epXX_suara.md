@@ -1,10 +1,10 @@
 # Daftar Suara — [Nama Seri] Ep XX: [Judul]
 
-<!-- Diisi Claude. Ambience dan efek dipasang Claude saat mixing final, bukan oleh Gemini. -->
+<!-- Usulan dari Claude. Untuk sementara Gemini yang membuat dan mencampur ambience dan efek, dan boleh memakai daftar ini sebagai acuan. -->
 
 - Sumber Naskah: `epXX_naskah.md` (LOCKED)
-- Narasi: `epXX_narasi.wav` (durasi: [XX,X] dtk)
-- Waktu Kalimat: `epXX_jeda.txt` (patokan detik efek)
+- Narasi: `epXX_narasi.wav` dari TTS Gemini (durasi: [XX,X] dtk)
+- Waktu Kalimat: `epXX_jeda.txt` dari Gemini (patokan detik efek)
 - Folder Drive: `kantong-horor/epXX/suara/`
 
 ## Aturan

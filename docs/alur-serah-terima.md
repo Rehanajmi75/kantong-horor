@@ -2,14 +2,15 @@
 
 Dokumen ini usulan awal alur kerja repo `kantong-horor`. Nama folder Drive dan isian status di bawah masih usulan dan boleh diubah.
 
-## Pembagian Peran
+## Pembagian Peran (untuk sementara)
+
+Keputusan Raihan 22 Des 2026: untuk sementara Gemini menghasilkan semuanya, nanti diperbaiki kalau ada yang kurang pas. Workflow narasi ElevenLabs tidak dipakai untuk sementara.
 
 | Peran | Pelaku | Pegangan |
 | --- | --- | --- |
-| Alur keseluruhan, repo, produksi naskah | Claude | [Modul A](modul-a-produksi-naskah.md) |
-| Narasi final ElevenLabs dan daftar suara (ambience, efek) | Claude | [Modul B](modul-b-produksi-video.md) tahap 1, `epXX_suara.md` |
-| Produksi video tanpa suara dari naskah LOCKED dan narasi final | Agent Gemini | [Modul B](modul-b-produksi-video.md) |
-| Mixing audio final, cek hasil, judul, tag, hook, publish | Claude | dokumen ini, bagian 5 |
+| Alur keseluruhan, repo, produksi naskah, usulan ambience dan efek (`epXX_suara.md`) | Claude | [Modul A](modul-a-produksi-naskah.md) |
+| Narasi (TTS Gemini), file waktu kalimat, ambience, efek, subtitle dan video final dari naskah LOCKED | Agent Gemini | [Modul B](modul-b-produksi-video.md) |
+| Cek video final, judul, tag, hook, publish | Claude | dokumen ini, bagian 5 |
 | Persetujuan naskah, suara narator dan tayang per batch | Raihan | - |
 
 Repo ini hanya berisi teks (naskah, sheet produksi, daftar suara, catatan). File video, audio dan gambar disimpan di Google Drive, bukan di repo.
@@ -26,7 +27,7 @@ episodes/
     epXX_suara.md
   ep02/
     ep02_naskah.md      ditulis Claude (Modul A)
-    ep02_suara.md       ditulis Claude (ambience dan efek)
+    ep02_suara.md       ditulis Claude (usulan ambience dan efek, acuan Gemini)
     ep02_produksi.md    diisi Gemini (Modul B), bagian Serah Terima diisi bersama
 ```
 
@@ -35,14 +36,13 @@ Google Drive (usulan nama folder, boleh diubah):
 ```
 kantong-horor/
   epXX/
-    epXX_narasi.wav               narasi final (Claude)
-    epXX_narasi.srt               subtitle, satu cue per kalimat (Claude)
-    epXX_jeda.txt                 detik mulai, selesai dan jeda tiap kalimat (Claude)
-    suara/                        ambience dan efek (Claude)
+    epXX_narasi.wav               narasi bersih, TTS Gemini (Gemini)
+    epXX_narasi.srt               subtitle, satu cue per kalimat (Gemini)
+    epXX_jeda.txt                 detik mulai, selesai dan jeda tiap kalimat (Gemini)
+    suara/                        ambience dan efek (Gemini)
     gambar/                       CSxx_ATMOSFER.png, CSxx_HERO.png (Gemini)
     klip/                         CSxx_ATMOSFER.mp4, CSxx_HERO_flow.mp4 (Gemini)
-    epXX_video_tanpa_suara.mp4    video + subtitle, tanpa audio (Gemini)
-    epXX_final.mp4                video + audio final (Claude)
+    epXX_final.mp4                video + narasi + ambience/efek + subtitle (Gemini)
 ```
 
 Untuk episode baru, salin `episodes/_template/` ke `episodes/epXX/` dan ganti `XX` di nama file dengan nomor episode.
@@ -58,32 +58,33 @@ Status serah terima ditulis di bagian Serah Terima pada `epXX_produksi.md`:
 
 | Status | Artinya | Yang mengubah |
 | --- | --- | --- |
-| `BELUM` | Naskah belum LOCKED atau narasi belum dibuat | - |
-| `NARASI SIAP` | Narasi final, file waktu kalimat (`.srt`, `jeda.txt`) dan daftar suara sudah ada di Drive | Claude |
+| `BELUM` | Naskah belum LOCKED | - |
 | `PROSES` | Gemini sedang mengerjakan Modul B | Gemini |
-| `VIDEO SIAP` | Video tanpa suara sudah ada di Drive | Gemini |
-| `AUDIO FINAL` | Audio sudah di-mix dan digabung jadi `epXX_final.mp4` | Claude |
+| `VIDEO SIAP` | `epXX_final.mp4`, narasi, `.srt` dan `jeda.txt` sudah ada di Drive | Gemini |
+| `DICEK` | Claude sudah memeriksa video final terhadap Modul B bagian 6, menunggu persetujuan tayang Raihan | Claude |
 | `TERBIT` | Sudah tayang | Claude |
+
+Status `NARASI SIAP` dan `AUDIO FINAL` dari alur ElevenLabs tidak dipakai untuk sementara.
 
 Kalau ada masalah, status dikembalikan ke tahap sebelumnya dengan catatan di Catatan Revisi.
 
-## 3. Narasi dan Daftar Suara (Claude)
+## 3. Naskah dan Usulan Suara (Claude)
 
-1. Setelah naskah `LOCKED`, Claude membuat narasi final dengan workflow `.github/workflows/narasi-elevenlabs.yml`, mengikuti Standar Suara Narator di Modul B tahap 1. Suara narator dipilih Raihan dulu dari sampel 5 detik (Meraki atau Naya), lalu dipakai sama untuk semua episode.
-2. Claude menulis `epXX_suara.md`: ambience dan efek yang ditautkan ke baris naskah dan detik narasi. Suara gratis CC0 atau bebas royalti dipakai dulu. Suara buatan AI hanya kalau tidak ada yang cocok, dan kreditnya perlu izin Raihan.
-3. Claude menaruh `epXX_narasi.wav`, `epXX_narasi.srt`, `epXX_jeda.txt` dan file suara di folder Drive episode, mengisi link Narasi dan Folder Drive, lalu mengubah status menjadi `NARASI SIAP`.
+1. Claude menulis `epXX_naskah.md` sesuai Modul A. Setelah Raihan setuju, statusnya diubah menjadi `LOCKED`.
+2. Claude menulis `epXX_suara.md`: usulan ambience dan efek yang ditautkan ke baris naskah. Gemini boleh memakainya sebagai acuan saat mencampur audio.
 
-## 4. Produksi Video (Gemini)
+## 4. Produksi Video Final (Gemini)
 
-1. Gemini mengambil episode dengan naskah `LOCKED` dan status serah terima `NARASI SIAP`.
-2. Gemini mengubah status menjadi `PROSES`, lalu mengerjakan 6 tahap Modul B dari narasi final Claude. Detik tiap kalimat dan jedanya dibaca dari `epXX_jeda.txt` dan `epXX_narasi.srt`. Jumlah cutscene mengikuti narasi dan jedanya, tidak dipatok.
-3. Gemini mengisi sheet `epXX_produksi.md` (peta CS, kategori HERO/ATMOSFER, prompt HERO, subtitle).
-4. Gemini mengekspor `epXX_video_tanpa_suara.mp4` (subtitle ada, audio tidak ada) ke folder Drive episode, mengisi link Video Tanpa Suara, mengubah status menjadi `VIDEO SIAP`, lalu push ke repo.
+1. Gemini mengambil episode dengan naskah `LOCKED` dan mengubah status serah terima menjadi `PROSES`.
+2. Gemini membuat narasi dengan TTS bawaannya sesuai Standar Suara Narator di Modul B tahap 1, lalu menyimpan `epXX_narasi.wav`, `epXX_narasi.srt` dan `epXX_jeda.txt` di folder Drive episode.
+3. Gemini mengerjakan tahap 2–6 Modul B. Jumlah cutscene mengikuti narasi dan jedanya, tidak dipatok. Ambience dan efek dicampur di bawah narasi.
+4. Gemini mengisi sheet `epXX_produksi.md` (suara narator, peta CS, kategori HERO/ATMOSFER, prompt HERO, subtitle).
+5. Gemini mengekspor `epXX_final.mp4` sesuai Modul B bagian 6 ke folder Drive episode, mengisi link di bagian Serah Terima, mengubah status menjadi `VIDEO SIAP`, lalu push ke repo.
 
-## 5. Audio Final dan Publish (Claude)
+## 5. Cek dan Publish (Claude)
 
-1. Claude mengunduh video tanpa suara, mencocokkan durasinya dengan narasi, lalu mixing narasi, ambience dan efek sesuai Modul B bagian 6 (narasi dominan, latar -18 s/d -24 dB di bawahnya, loudness -14 s/d -16 LUFS).
-2. Claude menggabungkan audio dengan video menjadi `epXX_final.mp4`, memeriksanya terhadap Modul B bagian 6, menaruhnya di Drive, mengisi link Video Final, dan mengubah status menjadi `AUDIO FINAL`.
+1. Claude mengunduh `epXX_final.mp4` dan memeriksanya terhadap Modul B bagian 6: resolusi, fps, codec, durasi cocok dengan narasi, loudness -14 s/d -16 LUFS, narasi dominan, subtitle di zona aman, dan isi narasi sama dengan naskah `LOCKED` (dicocokkan dengan `epXX_narasi.srt`).
+2. Kalau ada yang tidak sesuai, Claude menulis temuannya di Catatan Revisi dan mengembalikan status ke `PROSES`. Kalau sesuai, status menjadi `DICEK`.
 3. Claude menyiapkan judul, tag, deskripsi dan analisis hook, lalu mengirim satu batch ke Raihan untuk disetujui (judul, hook, jam tayang). Tidak ada yang tayang sebelum Raihan bilang ya untuk batch itu.
 4. Setelah disetujui, Claude menerbitkan ke YouTube dan Reels, mengisi Link Tayang, dan mengubah status menjadi `TERBIT`.
 

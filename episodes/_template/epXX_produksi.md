@@ -1,9 +1,9 @@
 # Produksi Video — [Nama Seri] Ep XX: [Judul]
 
 - Sumber Naskah: `epXX_naskah.md` (LOCKED)
-- Narasi (dari Claude): `epXX_narasi.wav` (durasi: [XX,X] dtk)
-- Waktu Kalimat (dari Claude): `epXX_jeda.txt`, `epXX_narasi.srt`
-- Suara narator: [nama dan ID suara ElevenLabs, diisi Claude]
+- Narasi (TTS Gemini): `epXX_narasi.wav` (durasi: [XX,X] dtk)
+- Waktu Kalimat (dari Gemini): `epXX_jeda.txt`, `epXX_narasi.srt`
+- Suara narator: [nama suara TTS Gemini dan pengaturannya, diisi Gemini]
 - Jumlah CS: [sesuai peta jeda narasi]
 - Estimasi Kredit Flow: [jumlah CS HERO] × 10 = [XX] kredit
 
@@ -21,11 +21,10 @@
 
 ## Serah Terima
 <!-- Bagian tambahan dari docs/alur-serah-terima.md, bukan bagian template Modul B -->
-- Status: BELUM  <!-- BELUM / NARASI SIAP / PROSES / VIDEO SIAP / AUDIO FINAL / TERBIT -->
+- Status: BELUM  <!-- BELUM / PROSES / VIDEO SIAP / DICEK / TERBIT -->
 - Folder Drive: [link folder kantong-horor/epXX/]
-- Narasi: [link epXX_narasi.wav di Drive, diisi Claude]
-- Waktu Kalimat: [link epXX_jeda.txt dan epXX_narasi.srt di Drive, diisi Claude]
-- Video Tanpa Suara: [link epXX_video_tanpa_suara.mp4 di Drive, diisi Gemini]
-- Video Final: [link epXX_final.mp4 di Drive, diisi Claude setelah mixing]
+- Narasi: [link epXX_narasi.wav di Drive, diisi Gemini]
+- Waktu Kalimat: [link epXX_jeda.txt dan epXX_narasi.srt di Drive, diisi Gemini]
+- Video Final: [link epXX_final.mp4 di Drive, diisi Gemini]
 - Catatan Revisi: [diisi bila ada perbaikan]
 - Link Tayang: [YouTube / Reels, diisi Claude setelah terbit]

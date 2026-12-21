@@ -3,7 +3,7 @@
 Repo naskah dan alur produksi konten cerita horor (Shorts dan video panjang). Repo ini hanya berisi teks. Video, audio dan gambar disimpan di Google Drive.
 
 - [Modul A: Produksi Naskah](docs/modul-a-produksi-naskah.md), dikerjakan Claude
-- [Modul B: Produksi Video](docs/modul-b-produksi-video.md), video tanpa suara dikerjakan agent Gemini dari naskah LOCKED dan narasi final Claude
+- [Modul B: Produksi Video](docs/modul-b-produksi-video.md), untuk sementara narasi, ambience, efek dan video final dikerjakan agent Gemini dari naskah LOCKED
 - [Alur Serah Terima per Episode](docs/alur-serah-terima.md), status, folder Drive dan langkah publish
 - Template episode baru: `episodes/_template/` (naskah, produksi, daftar suara)
 
@@ -11,7 +11,9 @@ Agent membaca [AGENTS.md](AGENTS.md) atau [GEMINI.md](GEMINI.md) lebih dulu.
 
 Folder `archive/` berisi konsep produksi lokal lama dan episode 01. Arsip itu tidak dipakai dan harus diabaikan.
 
-## Narasi ElevenLabs
+## Narasi ElevenLabs (tidak dipakai untuk sementara)
+
+Untuk sementara narasi dibuat Gemini dengan TTS bawaannya (keputusan Raihan 22 Des 2026). Workflow di bawah disimpan untuk dipakai lagi nanti.
 
 Narasi final dibuat Claude dengan workflow manual `.github/workflows/narasi-elevenlabs.yml` (mode `sampel` untuk memilih suara, mode `penuh` untuk narasi utuh). Hasilnya WAV 44,1 kHz sebagai artifact GitHub Actions, tidak pernah masuk repo. Mode `penuh` juga membuat `epXX_narasi.srt` dan `epXX_jeda.txt` (detik tiap kalimat dari endpoint ElevenLabs with-timestamps), yang ditaruh di folder Drive episode bersama WAV-nya.
 

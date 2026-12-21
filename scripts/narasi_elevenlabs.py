@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Buat narasi ElevenLabs dari episodes/epXX/epXX_naskah.md.
 
+TIDAK DIPAKAI UNTUK SEMENTARA: narasi dibuat Gemini dengan TTS bawaannya
+(keputusan Raihan 22 Des 2026). Skrip disimpan untuk dipakai lagi nanti.
+
 Mode:
   sampel  potongan pembuka (~5 detik) untuk memilih suara. Tanpa --voice-id,
           dibuat untuk Meraki dan Naya sekaligus. --voice-id boleh berisi

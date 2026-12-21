@@ -1,8 +1,8 @@
 # MODUL B — Produksi Video 2D Hybrid (Hemat Kredit Google Flow)
 
-Modul ini menerima **1 file `epXX_naskah.md` yang sudah berstatus `LOCKED`** dari Modul A beserta **narasi final `epXX_narasi.wav` buatan Claude**, lalu mengolahnya menjadi video vertikal **9:16 MP4 tanpa suara** yang pas dengan narasi, dengan alur 6 tahap yang hemat kredit dan anti-statis.
+Modul ini menerima **1 file `epXX_naskah.md` yang sudah berstatus `LOCKED`** dari Modul A lalu mengolahnya menjadi **video final vertikal 9:16 MP4 lengkap dengan narasi, ambience, efek suara dan subtitle**, dengan alur 6 tahap yang hemat kredit dan anti-statis.
 
-**Pembagian kerja:** Claude membuat narasi final (ElevenLabs) dan daftar suara ambience/efek (`epXX_suara.md`), lalu mengerjakan mixing audio final dan publish. Gemini mengerjakan tahap 1–6 di bawah dan **tidak membuat TTS, musik, atau efek suara**.
+**Pembagian kerja (berlaku untuk sementara, keputusan Raihan 22 Des 2026):** Gemini mengerjakan semuanya: narasi dengan TTS bawaan Gemini, ambience, efek suara, subtitle dan video final. Claude menulis naskah, memeriksa video final terhadap bagian 6, lalu menerbitkan setelah Raihan setuju. Workflow narasi ElevenLabs di repo **tidak dipakai untuk sementara**. Kalau ada yang kurang pas, alurnya diperbaiki nanti.
 
 ---
 
@@ -10,10 +10,10 @@ Modul ini menerima **1 file `epXX_naskah.md` yang sudah berstatus `LOCKED`** dar
 
 ```text
 Proses file naskah yang saya lampirkan mengikuti MODUL B berikut:
-1. Ambil narasi final epXX_narasi.wav buatan Claude dari folder Drive episode
-   (jangan membuat TTS sendiri), beserta epXX_jeda.txt dan epXX_narasi.srt.
-   Pakai detik tiap kalimat dan panjang jeda dari file itu (jangan menebak
-   durasi).
+1. Buat narasi utuh dari bagian "Naskah Narasi Lengkap" dengan TTS bawaan
+   Gemini sesuai Standar Suara Narator. Ukur durasi dan jeda aslinya (jangan
+   menebak), lalu simpan epXX_narasi.wav, epXX_narasi.srt dan epXX_jeda.txt
+   di folder Drive episode.
 2. Dari alur cerita dan jeda narasi, petakan titik cutscene (CS). JANGAN
    mematok jumlah CS secara kaku (misalnya harus 10 CS).
 3. Nilai setiap CS satu per satu:
@@ -29,25 +29,26 @@ Proses file naskah yang saya lampirkan mengikuti MODUL B berikut:
    krusial dulu di Google Flow sebelum lanjut ke CS HERO lainnya. Prompt
    Image-to-Video fokus pada GERAKAN OBJEK/KARAKTER (bukan sekadar zoom
    kamera), tanpa teks/subtitle di dalam video, dan tanpa darah/gore.
-6. Rakit video tanpa suara yang durasinya pas dengan narasi, lalu tempel
-   subtitle zona aman (minimal 160 px di atas tepi bawah layar).
+6. Rakit video yang durasinya pas dengan narasi, campur narasi dengan
+   ambience dan efek suara, lalu tempel subtitle zona aman (minimal 160 px
+   di atas tepi bawah layar). Ekspor epXX_final.mp4 sesuai bagian 6.
 ```
 
 ---
 
 ## 2. Alur Eksekusi 6 Tahap
 
-`1. Terima Narasi & Peta Jeda` → `2. Petakan CS` → `3. Nilai CS (HERO vs ATMOSFER)` → `4. Generate & Cek Semua Gambar` → `5. Produksi Video per CS (Tes 1 HERO Dulu)` → `6. Rakit Video Tanpa Suara + Subtitle`
+`1. Terima Narasi & Peta Jeda` → `2. Petakan CS` → `3. Nilai CS (HERO vs ATMOSFER)` → `4. Generate & Cek Semua Gambar` → `5. Produksi Video per CS (Tes 1 HERO Dulu)` → `6. Rakit Video + Audio + Subtitle`
 
-1. **Terima Narasi & Peta Jeda**\
-   Narasi final dibuat Claude sesuai **Standar Suara Narator** di bawah, lalu ditaruh di folder Drive episode sebagai `epXX_narasi.wav`. Gemini **tidak membuat TTS**. Bersama narasi, Claude menaruh dua file teks di folder yang sama: `epXX_jeda.txt` (detik mulai, selesai dan jeda setelah tiap kalimat, ditandai per paragraf naskah) dan `epXX_narasi.srt` (satu cue subtitle per kalimat). Pakai kedua file ini sebagai patokan durasi setiap CS dan untuk subtitle. Jeda sekitar 1 detik di antara paragraf adalah titik pergantian adegan.
+1. **Buat Narasi & Peta Jeda**\
+   Untuk sementara narasi dibuat **Gemini dengan TTS bawaannya** sesuai **Standar Suara Narator** di bawah, lalu disimpan di folder Drive episode sebagai `epXX_narasi.wav`. Bersama narasi, Gemini menyimpan dua file teks di folder yang sama: `epXX_jeda.txt` (detik mulai, selesai dan jeda setelah tiap kalimat, ditandai per paragraf naskah) dan `epXX_narasi.srt` (satu cue subtitle per kalimat). Kedua file ini jadi patokan durasi setiap CS dan subtitle, dan dipakai Claude untuk memeriksa hasil. Jeda sekitar 1 detik di antara paragraf adalah titik pergantian adegan.
 
-   **Standar Suara Narator** (dikerjakan Claude dengan ElevenLabs)
+   **Standar Suara Narator** (dikerjakan Gemini, untuk sementara)
 
    *Suara*
-   * ElevenLabs, **bukan** suara `re-v1`. Logat Indonesia yang natural.
-   * Pilihan awal: **Meraki** (`OKanSStS6li6xyU1WdXa`) atau **Naya** (`zd0hd2egR1Q6EzSLTzCp`). Claude membuat sampel sekitar 5 detik untuk masing-masing, lalu Raihan memilih.
-   * Setelah dipilih, pakai suara yang sama persis untuk semua episode. Catat nama dan ID suara di `epXX_produksi.md`.
+   * TTS bawaan Gemini: perempuan, Bahasa Indonesia dengan logat Indonesia yang natural, gaya pelan dan muram.
+   * Pakai suara dan pengaturan yang sama persis untuk semua episode. Catat nama suara dan pengaturannya di `epXX_produksi.md`.
+   * ElevenLabs (`.github/workflows/narasi-elevenlabs.yml`) **tidak dipakai untuk sementara**.
 
    *Karakter dan cara membaca*
    * Rendah, hangat tapi muram (*somber*), setengah berbisik, terdengar dekat seperti berbicara langsung ke telinga pendengar. Bukan penyiar berita, bukan gaya iklan, tidak ceria, tidak teatrikal.
@@ -55,10 +56,12 @@ Proses file naskah yang saya lampirkan mengikuti MODUL B berikut:
    * Jeda alami di antara kalimat. Jeda lebih panjang (sekitar 1 detik) di setiap baris kosong naskah, karena itu tanda pergantian adegan.
    * Klimaks: bisikan yang jelas dan tegang, jangan berteriak. Penutup: kembali tenang, sedikit misterius.
    * Istilah dan nama tempat lokal dibaca dengan pelafalan Indonesia yang benar, mengikuti ejaan di bagian "Referensi Fakta / Pantangan" naskah bila ada.
+   * Isi narasi sama persis dengan naskah `LOCKED`. Jangan menambah atau mengubah kata.
 
-   *File*
-   * `epXX_narasi.wav` — WAV 44,1 kHz, mono, 1 file utuh per episode, dibuat dengan workflow `.github/workflows/narasi-elevenlabs.yml`. File audio tidak pernah di-commit ke repo.
-   * `epXX_narasi.srt` dan `epXX_jeda.txt` — waktu tiap kalimat dari endpoint ElevenLabs *with-timestamps*, dibuat oleh workflow yang sama dan ditaruh di folder Drive episode bersama WAV-nya.
+   *File (semua di folder Drive episode, tidak di-commit ke repo)*
+   * `epXX_narasi.wav` — narasi bersih tanpa musik atau efek, WAV 44,1 kHz, mono, 1 file utuh per episode.
+   * `epXX_narasi.srt` — subtitle, satu cue per kalimat, waktunya cocok dengan `epXX_narasi.wav`.
+   * `epXX_jeda.txt` — satu baris per kalimat: `no | paragraf | mulai | selesai | jeda | kalimat` (detik, 2 desimal).
 
 2. **Petakan Titik Cutscene (CS)**\
    Tandai di mana pergantian lokasi, emosi, atau informasi membutuhkan CS baru berdasarkan cerita dan ritme audio. **Jumlah CS sepenuhnya fleksibel mengikuti naskah.**
@@ -77,12 +80,12 @@ Proses file naskah yang saya lampirkan mengikuti MODUL B berikut:
    * **Checkpoint HERO:** jalankan **1 CS HERO paling krusial dulu** di Google Flow (mode *Image-to-Video*, `Output Count = 1`, *Veo 3.1 Lite 720p — 8 detik*, matikan suara bawaan klip). Jika gerak & gayanya pas, baru lanjut ke CS HERO sisanya.
    * *Opsional draf:* untuk adegan sulit, tes di **Omni Flash 1.2 (360p, 1 kredit/detik)** dulu; jika cocok baru render 720p (**3 kredit/detik**) lalu *upscale* 1080p (gratis untuk klip ≤10 detik di paket berbayar).
    * **ATMOSFER:** render paralel secara lokal (Python/`ffmpeg` atau editor) dengan gerak kamera lambat + lapisan partikel. Simpan sebagai `CS01_ATMOSFER.mp4`, `CS05_HERO_flow.mp4`, dst.
-6. **Rakit Video Tanpa Suara & Subtitle**
+6. **Rakit Video + Audio + Subtitle**
    * Susun semua CS berurutan mengikuti jeda narasi `epXX_narasi.wav`. Durasi video sama dengan durasi narasi (ditambah *fade-out* akhir).
-   * **Jangan** menambahkan narasi, musik, *sound bed*, atau efek suara. *Sound bed* dan efek dikerjakan Claude saat mixing final berdasarkan `epXX_suara.md`.
+   * Campur narasi dengan ambience dan efek suara (drone, hujan, ketukan, dan semacamnya). Daftar usulan Claude di `epXX_suara.md` boleh dipakai sebagai acuan. Narasi harus tetap dominan dan jernih, sesuai bagian Audio Final di bagian 6.
    * Teks dan waktu subtitle boleh langsung diambil dari `epXX_narasi.srt`.
    * Tempel subtitle di **sepertiga bawah, minimal 160 px di atas tepi bawah layar** (zona aman TikTok/Reels/Shorts).
-   * Ekspor **9:16 MP4 (H.264, `yuv420p`, 24 fps) tanpa trek audio** sebagai `epXX_video_tanpa_suara.mp4`.
+   * Ekspor **9:16 MP4 (H.264, `yuv420p`, 24 fps) dengan audio AAC** sesuai bagian 6 sebagai `epXX_final.mp4` di folder Drive episode.
 
 ---
 
@@ -122,8 +125,8 @@ Proses file naskah yang saya lampirkan mengikuti MODUL B berikut:
 # Produksi Video — [Nama Seri] Ep XX: [Judul]
 
 - Sumber Naskah: `epXX_naskah.md` (LOCKED)
-- Narasi (dari Claude): `epXX_narasi.wav` (durasi: [XX,X] dtk)
-- Waktu Kalimat (dari Claude): `epXX_jeda.txt`, `epXX_narasi.srt`
+- Narasi (TTS Gemini): `epXX_narasi.wav` (durasi: [XX,X] dtk)
+- Waktu Kalimat (dari Gemini): `epXX_jeda.txt`, `epXX_narasi.srt`
 - Jumlah CS: [sesuai peta jeda narasi]
 - Estimasi Kredit Flow: [jumlah CS HERO] × 10 = [XX] kredit
 
@@ -146,7 +149,7 @@ Proses file naskah yang saya lampirkan mengikuti MODUL B berikut:
 
 Gunakan spesifikasi ini sebagai patokan ekspor agar seluruh episode seragam, jernih di layar HP, dan siap unggah ke TikTok, YouTube Shorts, maupun Instagram Reels.
 
-Video dari Gemini (`epXX_video_tanpa_suara.mp4`) memenuhi bagian Video Final, Subtitle, dan Aset, **tanpa trek audio**. Bagian Audio Final dikerjakan Claude saat mixing, lalu digabung dengan video menjadi `epXX_final.mp4`.
+Untuk sementara Gemini membuat `epXX_final.mp4` yang memenuhi seluruh bagian ini, termasuk Audio Final. Claude memeriksa video final terhadap bagian ini sebelum diterbitkan.
 
 ### Video Final (MP4)
 
@@ -181,7 +184,7 @@ Video dari Gemini (`epXX_video_tanpa_suara.mp4`) memenuhi bagian Video Final, Su
 | Aset | Format Standar |
 | --- | --- |
 | **Gambar Kunci (`CSXX_*.png` / `.jpg`)** | Vertikal **9:16**, minimal `720×1280` (ideal `1080×1920`), **tanpa teks/watermark** |
-| **Narasi Final (`epXX_narasi.wav`, dari Claude)** | **WAV** 44,1 kHz, mono, *uncompressed*, 1 file utuh per episode |
-| **Waktu Kalimat (`epXX_jeda.txt`, `epXX_narasi.srt`, dari Claude)** | Teks UTF-8: detik mulai, selesai dan jeda tiap kalimat; SRT satu cue per kalimat |
+| **Narasi Final (`epXX_narasi.wav`, TTS Gemini)** | **WAV** 44,1 kHz, mono, *uncompressed*, 1 file utuh per episode |
+| **Waktu Kalimat (`epXX_jeda.txt`, `epXX_narasi.srt`, dari Gemini)** | Teks UTF-8: detik mulai, selesai dan jeda tiap kalimat; SRT satu cue per kalimat |
 | **Klip CS HERO (`CSXX_HERO_flow.mp4`)** | Vertikal **9:16**, **suara bawaan dimatikan**, durasi ≥ durasi segmen narasinya |
 | **Klip CS ATMOSFER (`CSXX_ATMOSFER.mp4`)** | Vertikal **9:16**, **24 fps**, durasi persis mengikuti rentang segmen narasinya |
