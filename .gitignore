@@ -1,0 +1,5 @@
+node_modules/
+# render artefacts: regenerate with `npm run keyframe` / renderer --resume and src/merge.sh
+frames/
+parts/
+.DS_Store

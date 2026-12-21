@@ -1,0 +1,198 @@
+{
+  "episode_id": "ep01",
+  "series": "Horor Nusantara 2D",
+  "province": "Sumatera Barat",
+  "legend": "Palasik",
+  "fps_render": 12,
+  "fps_out": 24,
+  "width": 720,
+  "height": 1280,
+  "max_frames_per_batch": 260,
+  "restart_browser_every": 60,
+  "safe_zone": {
+    "left": 80,
+    "right": 80,
+    "top": 160,
+    "bottom": 160
+  },
+  "palette": {
+    "bg": "#09090b",
+    "fg": "#e4e4e7",
+    "accent": "#991b1b",
+    "fog": "rgba(15, 23, 42, 0.55)"
+  },
+  "seed": 101,
+  "cutscenes": [
+    {
+      "id": "cs01",
+      "title": "Intro Peta Sumatera Barat",
+      "audio_path": "audio/cs01.wav",
+      "duration_sec": 4.8333,
+      "scene_type": "map_intro",
+      "caption": "EPISODE 01: SUMATERA BARAT",
+      "narration": "Sumatera Barat. Tanah Minang, dan satu nama terlarang.",
+      "visual_params": {
+        "zoom": [
+          1,
+          1.15
+        ],
+        "peak_ratio": 0.6
+      },
+      "planned_duration_sec": 3.5,
+      "audio_duration_sec": 4.304
+    },
+    {
+      "id": "cs02",
+      "title": "Rumah Gadang Saat Hujan",
+      "audio_path": "audio/cs02.wav",
+      "duration_sec": 5.25,
+      "scene_type": "establishing",
+      "caption": "Malam makin pekat di balik atap gonjong.",
+      "narration": "Hujan sejak sore. Di rumah gadang, hanya satu lampu menyala.",
+      "visual_params": {
+        "pan_x": [
+          -20,
+          20
+        ],
+        "peak_ratio": 0.5
+      },
+      "planned_duration_sec": 4.5,
+      "audio_duration_sec": 4.734
+    },
+    {
+      "id": "cs03",
+      "title": "Pantangan Bayi & Jendela",
+      "audio_path": "audio/cs03.wav",
+      "duration_sec": 6,
+      "scene_type": "taboo",
+      "caption": "Jangan biarkan jendela terbuka saat magrib.",
+      "narration": "Ada bayi baru lahir di sana. Pesan nenek: tutup jendela sebelum magrib.",
+      "visual_params": {
+        "flicker": true,
+        "peak_ratio": 0.7
+      },
+      "planned_duration_sec": 5.5,
+      "audio_duration_sec": 5.428
+    },
+    {
+      "id": "cs04",
+      "title": "Ketukan Pelan di Kayu",
+      "audio_path": "audio/cs04.wav",
+      "duration_sec": 5.5,
+      "scene_type": "tension",
+      "caption": "Tok... tok... bukan suara angin.",
+      "narration": "Tok... tok... Pelan, dari dinding kayu. Padahal angin sudah reda.",
+      "visual_params": {
+        "shake": 2,
+        "peak_ratio": 0.5
+      },
+      "planned_duration_sec": 5.5,
+      "audio_duration_sec": 4.948
+    },
+    {
+      "id": "cs05",
+      "title": "Bayangan Memanjang di Dinding",
+      "audio_path": "audio/cs05.wav",
+      "duration_sec": 6.5,
+      "scene_type": "shadow",
+      "caption": "Bayangan itu merayap naik ke langit-langit.",
+      "narration": "Di dinding kamar, bayangan memanjang. Kepalanya merayap naik ke langit-langit.",
+      "visual_params": {
+        "zoom": [
+          1.05,
+          1.2
+        ],
+        "peak_ratio": 0.75
+      },
+      "planned_duration_sec": 6.5,
+      "audio_duration_sec": 5.291
+    },
+    {
+      "id": "cs06",
+      "title": "Lampu Minyak Berkedip",
+      "audio_path": "audio/cs06.wav",
+      "duration_sec": 6,
+      "scene_type": "flicker",
+      "caption": "Cahaya hampir padam...",
+      "narration": "Lampu minyak berkedip. Apinya mengecil, seperti ditiup dari luar jendela.",
+      "visual_params": {
+        "flicker": true,
+        "peak_ratio": 0.8
+      },
+      "planned_duration_sec": 6,
+      "audio_duration_sec": 5.405
+    },
+    {
+      "id": "cs07",
+      "title": "Suara Kepakan Dekat Atap",
+      "audio_path": "audio/cs07.wav",
+      "duration_sec": 6.5,
+      "scene_type": "approach",
+      "caption": "Sesuatu turun mengintai dari bubungan.",
+      "narration": "Terdengar kepakan di atap. Bukan burung. Sesuatu turun, mencari si bayi.",
+      "visual_params": {
+        "zoom": [
+          1.1,
+          1.3
+        ],
+        "peak_ratio": 0.7
+      },
+      "planned_duration_sec": 6.5,
+      "audio_duration_sec": 5.691
+    },
+    {
+      "id": "cs08",
+      "title": "Reveal Siluet Palasik",
+      "audio_path": "audio/cs08.wav",
+      "duration_sec": 7.5,
+      "scene_type": "climax",
+      "caption": "Sorot mata merah menatap ke dalam kamar.",
+      "narration": "Itulah Palasik. Kepala yang lepas dari tubuhnya, menatap ke dalam kamar dengan mata merah.",
+      "visual_params": {
+        "zoom": [
+          1.2,
+          1.45
+        ],
+        "peak_ratio": 0.85
+      },
+      "planned_duration_sec": 7.5,
+      "audio_duration_sec": 6.589
+    },
+    {
+      "id": "cs09",
+      "title": "Asal-Usul & Mantra Tolak",
+      "audio_path": "audio/cs09.wav",
+      "duration_sec": 8,
+      "scene_type": "lore",
+      "caption": "Warga lama menyiapkan garam dan bawang.",
+      "narration": "Konon, ilmunya diwariskan turun-temurun. Maka warga lama menaruh garam dan bawang di dekat bayi.",
+      "visual_params": {
+        "vignette": 0.8,
+        "peak_ratio": 0.5
+      },
+      "planned_duration_sec": 8,
+      "audio_duration_sec": 7.149
+    },
+    {
+      "id": "cs10",
+      "title": "Closing & Hook Komentar",
+      "audio_path": "audio/cs10.wav",
+      "duration_sec": 6.5,
+      "scene_type": "outro",
+      "caption": "Provinsi mana lagi yang harus dibahas?",
+      "narration": "Itu Palasik dari Sumatera Barat. Provinsi mana berikutnya? Tulis di komentar.",
+      "visual_params": {
+        "fade_out": true,
+        "peak_ratio": 0.5
+      },
+      "planned_duration_sec": 6.5,
+      "audio_duration_sec": 5.811
+    }
+  ],
+  "tts": {
+    "engine": "macos-say",
+    "voice": "Damayanti",
+    "rate": 170,
+    "tail_sec": 0.5
+  }
+}
