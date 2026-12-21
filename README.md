@@ -7,4 +7,6 @@ Repo naskah dan alur produksi konten cerita horor (Shorts dan video panjang). Re
 - [Alur Serah Terima per Episode](docs/alur-serah-terima.md), status, folder Drive dan langkah publish
 - Template episode baru: `episodes/_template/`
 
-`episodes/ep01/` dibuat dengan renderer lokal lama yang sudah dihapus dari repo (masih ada di riwayat git, commit `ebfc528`). File ep01 dibiarkan apa adanya.
+Agent membaca [AGENTS.md](AGENTS.md) atau [GEMINI.md](GEMINI.md) lebih dulu.
+
+Folder `archive/` berisi konsep produksi lokal lama dan episode 01. Arsip itu tidak dipakai dan harus diabaikan.

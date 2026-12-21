@@ -1,0 +1,15 @@
+{
+  "name": "kantong-horor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "group": "node src/grouper.mjs episodes/ep01/manifest.json episodes/ep01/batches.json",
+    "keyframe": "node src/renderer.mjs --episode-dir episodes/ep01 --keyframe-only",
+    "tts": "node src/tts.mjs --episode-dir episodes/ep01",
+    "batch-audio": "node src/batch_audio.mjs --episode-dir episodes/ep01"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}

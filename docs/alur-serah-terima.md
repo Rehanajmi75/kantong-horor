@@ -67,6 +67,6 @@ Status serah terima lengkap: `BELUM` → `PROSES` → `VIDEO SIAP` → `TERBIT`.
 - Cara publish ke TikTok belum ada, dicari nanti.
 - Nama dan struktur folder Drive di atas masih usulan.
 
-## Catatan Episode Lama
+## Arsip
 
-`episodes/ep01/` (Palasik, Sumatera Barat) dan `output/ep01_final.mp4` dibuat sebelum alur ini, memakai renderer lokal lama di Mac (folder `src/` dan skill `horor-nusantara-2d`). Renderer dan skill itu sudah dihapus dari repo karena bertentangan dengan Modul A dan B, tapi masih bisa dilihat di riwayat git (commit `ebfc528`). File ep01 dibiarkan apa adanya dan belum punya `ep01_naskah.md`. Episode mulai ep02 mengikuti alur ini.
+Konsep produksi video lama yang memakai render lokal, beserta episode 01 (Palasik, Sumatera Barat), sudah dipindah ke `archive/pipeline-lokal-lama/`. Folder `archive/` tidak dipakai dan harus diabaikan. Episode baru mengikuti alur di dokumen ini.
