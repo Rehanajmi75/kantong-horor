@@ -13,7 +13,7 @@ Folder `archive/` berisi konsep produksi lokal lama dan episode 01. Arsip itu ti
 
 ## Narasi ElevenLabs
 
-Narasi final dibuat Claude dengan workflow manual `.github/workflows/narasi-elevenlabs.yml` (mode `sampel` untuk memilih suara, mode `penuh` untuk narasi utuh). Hasilnya WAV 44,1 kHz sebagai artifact GitHub Actions, tidak pernah masuk repo.
+Narasi final dibuat Claude dengan workflow manual `.github/workflows/narasi-elevenlabs.yml` (mode `sampel` untuk memilih suara, mode `penuh` untuk narasi utuh). Hasilnya WAV 44,1 kHz sebagai artifact GitHub Actions, tidak pernah masuk repo. Mode `penuh` juga membuat `epXX_narasi.srt` dan `epXX_jeda.txt` (detik tiap kalimat dari endpoint ElevenLabs with-timestamps), yang ditaruh di folder Drive episode bersama WAV-nya.
 
 Workflow ini butuh kunci ElevenLabs yang disimpan sebagai secret repo. Cara menambahkannya (cukup sekali):
 

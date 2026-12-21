@@ -1,7 +1,9 @@
 name: Narasi ElevenLabs
 
 # Dijalankan manual. Membaca episodes/epXX/epXX_naskah.md dan membuat narasi
-# WAV 44,1 kHz sebagai artifact. Audio tidak pernah di-commit ke repo.
+# WAV 44,1 kHz sebagai artifact. Mode penuh juga membuat epXX_narasi.srt dan
+# epXX_jeda.txt (detik tiap kalimat, dari endpoint with-timestamps).
+# Audio tidak pernah di-commit ke repo.
 on:
   workflow_dispatch:
     inputs:
@@ -47,6 +49,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: narasi-${{ inputs.episode }}-${{ inputs.mode }}
-          path: out/*.wav
+          path: |
+            out/*.wav
+            out/*.srt
+            out/*_jeda.txt
           retention-days: 7
           if-no-files-found: error

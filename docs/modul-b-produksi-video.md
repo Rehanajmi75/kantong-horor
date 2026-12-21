@@ -11,8 +11,9 @@ Modul ini menerima **1 file `epXX_naskah.md` yang sudah berstatus `LOCKED`** dar
 ```text
 Proses file naskah yang saya lampirkan mengikuti MODUL B berikut:
 1. Ambil narasi final epXX_narasi.wav buatan Claude dari folder Drive episode
-   (jangan membuat TTS sendiri). Ukur durasi serta jeda aslinya (jangan
-   menebak durasi).
+   (jangan membuat TTS sendiri), beserta epXX_jeda.txt dan epXX_narasi.srt.
+   Pakai detik tiap kalimat dan panjang jeda dari file itu (jangan menebak
+   durasi).
 2. Dari alur cerita dan jeda narasi, petakan titik cutscene (CS). JANGAN
    mematok jumlah CS secara kaku (misalnya harus 10 CS).
 3. Nilai setiap CS satu per satu:
@@ -39,7 +40,7 @@ Proses file naskah yang saya lampirkan mengikuti MODUL B berikut:
 `1. Terima Narasi & Peta Jeda` → `2. Petakan CS` → `3. Nilai CS (HERO vs ATMOSFER)` → `4. Generate & Cek Semua Gambar` → `5. Produksi Video per CS (Tes 1 HERO Dulu)` → `6. Rakit Video Tanpa Suara + Subtitle`
 
 1. **Terima Narasi & Peta Jeda**\
-   Narasi final dibuat Claude sesuai **Standar Suara Narator** di bawah, lalu ditaruh di folder Drive episode sebagai `epXX_narasi.wav`. Gemini **tidak membuat TTS**. Ukur durasi nyata dan jeda antar kalimat dari file ini—ini jadi patokan durasi setiap CS.
+   Narasi final dibuat Claude sesuai **Standar Suara Narator** di bawah, lalu ditaruh di folder Drive episode sebagai `epXX_narasi.wav`. Gemini **tidak membuat TTS**. Bersama narasi, Claude menaruh dua file teks di folder yang sama: `epXX_jeda.txt` (detik mulai, selesai dan jeda setelah tiap kalimat, ditandai per paragraf naskah) dan `epXX_narasi.srt` (satu cue subtitle per kalimat). Pakai kedua file ini sebagai patokan durasi setiap CS dan untuk subtitle. Jeda sekitar 1 detik di antara paragraf adalah titik pergantian adegan.
 
    **Standar Suara Narator** (dikerjakan Claude dengan ElevenLabs)
 
@@ -57,6 +58,7 @@ Proses file naskah yang saya lampirkan mengikuti MODUL B berikut:
 
    *File*
    * `epXX_narasi.wav` — WAV 44,1 kHz, mono, 1 file utuh per episode, dibuat dengan workflow `.github/workflows/narasi-elevenlabs.yml`. File audio tidak pernah di-commit ke repo.
+   * `epXX_narasi.srt` dan `epXX_jeda.txt` — waktu tiap kalimat dari endpoint ElevenLabs *with-timestamps*, dibuat oleh workflow yang sama dan ditaruh di folder Drive episode bersama WAV-nya.
 
 2. **Petakan Titik Cutscene (CS)**\
    Tandai di mana pergantian lokasi, emosi, atau informasi membutuhkan CS baru berdasarkan cerita dan ritme audio. **Jumlah CS sepenuhnya fleksibel mengikuti naskah.**
@@ -78,6 +80,7 @@ Proses file naskah yang saya lampirkan mengikuti MODUL B berikut:
 6. **Rakit Video Tanpa Suara & Subtitle**
    * Susun semua CS berurutan mengikuti jeda narasi `epXX_narasi.wav`. Durasi video sama dengan durasi narasi (ditambah *fade-out* akhir).
    * **Jangan** menambahkan narasi, musik, *sound bed*, atau efek suara. *Sound bed* dan efek dikerjakan Claude saat mixing final berdasarkan `epXX_suara.md`.
+   * Teks dan waktu subtitle boleh langsung diambil dari `epXX_narasi.srt`.
    * Tempel subtitle di **sepertiga bawah, minimal 160 px di atas tepi bawah layar** (zona aman TikTok/Reels/Shorts).
    * Ekspor **9:16 MP4 (H.264, `yuv420p`, 24 fps) tanpa trek audio** sebagai `epXX_video_tanpa_suara.mp4`.
 
@@ -120,6 +123,7 @@ Proses file naskah yang saya lampirkan mengikuti MODUL B berikut:
 
 - Sumber Naskah: `epXX_naskah.md` (LOCKED)
 - Narasi (dari Claude): `epXX_narasi.wav` (durasi: [XX,X] dtk)
+- Waktu Kalimat (dari Claude): `epXX_jeda.txt`, `epXX_narasi.srt`
 - Jumlah CS: [sesuai peta jeda narasi]
 - Estimasi Kredit Flow: [jumlah CS HERO] × 10 = [XX] kredit
 
@@ -178,5 +182,6 @@ Video dari Gemini (`epXX_video_tanpa_suara.mp4`) memenuhi bagian Video Final, Su
 | --- | --- |
 | **Gambar Kunci (`CSXX_*.png` / `.jpg`)** | Vertikal **9:16**, minimal `720×1280` (ideal `1080×1920`), **tanpa teks/watermark** |
 | **Narasi Final (`epXX_narasi.wav`, dari Claude)** | **WAV** 44,1 kHz, mono, *uncompressed*, 1 file utuh per episode |
+| **Waktu Kalimat (`epXX_jeda.txt`, `epXX_narasi.srt`, dari Claude)** | Teks UTF-8: detik mulai, selesai dan jeda tiap kalimat; SRT satu cue per kalimat |
 | **Klip CS HERO (`CSXX_HERO_flow.mp4`)** | Vertikal **9:16**, **suara bawaan dimatikan**, durasi ≥ durasi segmen narasinya |
 | **Klip CS ATMOSFER (`CSXX_ATMOSFER.mp4`)** | Vertikal **9:16**, **24 fps**, durasi persis mengikuti rentang segmen narasinya |

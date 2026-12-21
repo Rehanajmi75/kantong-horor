@@ -4,6 +4,7 @@
 
 - Sumber Naskah: `ep01_naskah.md` (DRAFT, menunggu LOCKED)
 - Narasi: `ep01_narasi.wav` (durasi: belum dibuat)
+- Waktu Kalimat: `ep01_jeda.txt` (patokan detik efek)
 - Folder Drive: `kantong-horor/ep01/suara/`
 - Status daftar: rencana. Belum ada suara yang diunduh atau dibuat. Kolom detik, file, sumber dan lisensi diisi setelah narasi final ada.
 
@@ -37,4 +38,4 @@
 
 ## Catatan
 - Tidak ada jeritan, tangis bayi, atau suara yang mengagetkan terlalu keras. Ketegangan dibangun dari hening dan suara kecil.
-- Detik tiap efek dicocokkan ke `ep01_narasi.wav` setelah narasi final dibuat, lalu tabel ini diperbarui.
+- Detik tiap efek diambil dari `ep01_jeda.txt` setelah narasi final dibuat, lalu tabel ini diperbarui.

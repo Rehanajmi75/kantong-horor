@@ -4,6 +4,7 @@
 
 - Sumber Naskah: `epXX_naskah.md` (LOCKED)
 - Narasi: `epXX_narasi.wav` (durasi: [XX,X] dtk)
+- Waktu Kalimat: `epXX_jeda.txt` (patokan detik efek)
 - Folder Drive: `kantong-horor/epXX/suara/`
 
 ## Aturan
