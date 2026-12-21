@@ -47,7 +47,7 @@ Proses file naskah yang saya lampirkan mengikuti MODUL B berikut:
 
    *Suara*
    * TTS bawaan Gemini: perempuan, Bahasa Indonesia dengan logat Indonesia yang natural, gaya pelan dan muram.
-   * Pakai suara dan pengaturan yang sama persis untuk semua episode. Catat nama suara dan pengaturannya di `epXX_produksi.md`.
+   * Pakai suara yang sama dengan audio ep01 Palasik buatan Gemini yang sudah disetujui Raihan, dengan pengaturan yang sama persis untuk semua episode. Catat nama suara dan pengaturannya di `epXX_produksi.md`.
    * ElevenLabs (`.github/workflows/narasi-elevenlabs.yml`) **tidak dipakai untuk sementara**.
 
    *Karakter dan cara membaca*
@@ -59,7 +59,7 @@ Proses file naskah yang saya lampirkan mengikuti MODUL B berikut:
    * Isi narasi sama persis dengan naskah `LOCKED`. Jangan menambah atau mengubah kata.
 
    *File (semua di folder Drive episode, tidak di-commit ke repo)*
-   * `epXX_narasi.wav` — narasi bersih tanpa musik atau efek, WAV 44,1 kHz, mono, 1 file utuh per episode.
+   * `epXX_narasi.wav` — narasi bersih tanpa musik atau efek, WAV 44,1 kHz, mono, 1 file utuh per episode (cadangan, untuk cek dan perbaikan).
    * `epXX_narasi.srt` — subtitle, satu cue per kalimat, waktunya cocok dengan `epXX_narasi.wav`.
    * `epXX_jeda.txt` — satu baris per kalimat: `no | paragraf | mulai | selesai | jeda | kalimat` (detik, 2 desimal).
 

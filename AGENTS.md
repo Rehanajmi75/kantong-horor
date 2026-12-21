@@ -11,7 +11,7 @@ Folder `archive/` berisi konsep produksi video lama yang memakai render lokal. *
 Keputusan Raihan 22 Des 2026: untuk sementara Gemini menghasilkan semuanya, nanti diperbaiki kalau ada yang kurang pas.
 
 - **Claude:** mengatur alur keseluruhan, mengelola repo, menulis naskah sesuai [Modul A](docs/modul-a-produksi-naskah.md) dan daftar usulan ambience/efek (`epXX_suara.md`, boleh dipakai Gemini sebagai acuan). Setelah video final siap, Claude memeriksanya terhadap bagian 6 Modul B, lalu menerbitkan setelah Raihan setuju.
-- **Gemini:** dari naskah berstatus `LOCKED`, membuat narasi dengan TTS bawaannya (perempuan, Bahasa Indonesia, pelan dan muram), file waktu kalimat (`epXX_narasi.srt` dan `epXX_jeda.txt`), ambience, efek suara, subtitle dan video final `epXX_final.mp4`, sesuai [Modul B](docs/modul-b-produksi-video.md). Semua file disimpan di Google Drive, lalu link Drive ditulis di `epXX_produksi.md`.
+- **Gemini:** dari naskah berstatus `LOCKED`, membuat narasi dengan TTS bawaannya (perempuan, Bahasa Indonesia, pelan dan muram, suara sama dengan audio ep01 Palasik), file waktu kalimat (`epXX_narasi.srt` dan `epXX_jeda.txt`), ambience, efek suara, subtitle dan video final `epXX_final.mp4`, sesuai [Modul B](docs/modul-b-produksi-video.md). Semua file disimpan di Google Drive, lalu link Drive ditulis di `epXX_produksi.md`.
 - Workflow narasi ElevenLabs (`.github/workflows/narasi-elevenlabs.yml`) **tidak dipakai untuk sementara**.
 
 ## Mulai dari Sini
