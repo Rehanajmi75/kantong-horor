@@ -1,5 +1,5 @@
 node_modules/
-# render artefacts: regenerate with `npm run keyframe` / renderer --resume and src/merge.sh
+# sisa render lokal lama
 frames/
 parts/
 .DS_Store

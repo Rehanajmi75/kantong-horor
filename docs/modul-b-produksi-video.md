@@ -113,3 +113,46 @@ Proses file naskah yang saya lampirkan mengikuti MODUL B berikut:
 - **CS XX (uji pertama):** [Rumus 5 unsur]
 - **CS YY:** [Rumus 5 unsur]
 ```
+
+---
+
+## 6. Standar Spesifikasi Teknis Final
+
+Gunakan spesifikasi ini sebagai patokan ekspor agar seluruh episode seragam, jernih di layar HP, dan siap unggah ke TikTok, YouTube Shorts, maupun Instagram Reels.
+
+### Video Final (MP4)
+
+| Parameter | Standar |
+| --- | --- |
+| **Rasio & Resolusi** | **9:16** — `720×1280` (ringan/hemat) atau `1080×1920` (Full HD akhir) |
+| **Frame Rate** | **24 fps** (konstan) |
+| **Container & Codec** | **MP4** · **H.264 (`libx264`)** · pixel format **`yuv420p`** |
+| **Kualitas / Bitrate** | **CRF 20–24** (720p ≈ 1,5–3 Mbps · 1080p ≈ 4–6 Mbps) |
+| **Optimasi Streaming** | Aktifkan **`+faststart`** agar cepat diputar di HP/sosmed |
+| **Transisi & Fade** | *Cross-fade* antar CS **0,5–0,7 dtk** · *Fade-in* awal **0,5–1,0 dtk** · *Fade-out* akhir **1,5–2,0 dtk** |
+
+### Audio Final
+
+| Parameter | Standar |
+| --- | --- |
+| **Codec & Sample Rate** | **AAC** · **44,1 kHz** (atau 48 kHz) |
+| **Channel & Bitrate** | **Mono** (narasi saja) atau **Stereo** (dengan *sound bed*) · **128–192 kbps** |
+| **Loudness Target** | **-14 s/d -16 LUFS** (aman untuk platform video pendek) |
+| **Balancing Audio** | Narasi TTS dominan & jernih; *sound bed* (drone/hujan/SFX) **tipis di latar belakang** (sekitar **-18 s/d -24 dB** di bawah narasi) |
+
+### Subtitle & Zona Aman
+
+| Parameter | Standar |
+| --- | --- |
+| **Batas Bawah** | Minimal **160 px di atas tepi bawah layar** (tidak tertutup tombol TikTok/Shorts/Reels) |
+| **Margin Kiri-Kanan** | Minimal **64–80 px** dari tepi kiri dan kanan |
+| **Tampilan** | Maksimal **2 baris per tampil**, font *sans-serif* tebal, latar gelap tipis semi-transparan agar kontras di adegan terang maupun gelap |
+
+### Spesifikasi Aset Awal (Sebelum Rakit)
+
+| Aset | Format Standar |
+| --- | --- |
+| **Gambar Kunci (`CSXX_*.png` / `.jpg`)** | Vertikal **9:16**, minimal `720×1280` (ideal `1080×1920`), **tanpa teks/watermark** |
+| **Audio Narasi TTS (`epXX_narasi.wav`)** | **WAV** (24 kHz atau 44,1 kHz, *uncompressed*), 1 file utuh per episode |
+| **Klip CS HERO (`CSXX_HERO_flow.mp4`)** | Vertikal **9:16**, **suara bawaan dimatikan**, durasi ≥ durasi segmen TTS-nya |
+| **Klip CS ATMOSFER (`CSXX_ATMOSFER.mp4`)** | Vertikal **9:16**, **24 fps**, durasi persis mengikuti rentang segmen TTS-nya |

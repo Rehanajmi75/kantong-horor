@@ -54,7 +54,7 @@ Ditulis di baris `Status:` pada `epXX_naskah.md`.
 
 ## 4. Cek dan Publish (Claude)
 
-1. Claude mengambil episode berstatus `VIDEO SIAP`, mengunduh `epXX_final.mp4` dari link Drive, dan memeriksa video (durasi, urutan CS, sinkron narasi, subtitle di zona aman 160 px, format H.264 9:16).
+1. Claude mengambil episode berstatus `VIDEO SIAP`, mengunduh `epXX_final.mp4` dari link Drive, dan memeriksa video (durasi, urutan CS, sinkron narasi, subtitle, audio dan format) sesuai bagian 6 Modul B, Standar Spesifikasi Teknis Final.
 2. Claude menyiapkan judul, tag, deskripsi dan analisis hook.
 3. Claude mengirim satu batch ke Raihan untuk disetujui (judul, hook, jam tayang). Tidak ada yang tayang sebelum Raihan bilang ya untuk batch itu.
 4. Setelah disetujui, Claude menjadwalkan atau menerbitkan ke YouTube dan Reels, lalu mengisi link tayang di `epXX_produksi.md` dan mengubah status menjadi `TERBIT`.
@@ -69,4 +69,4 @@ Status serah terima lengkap: `BELUM` → `PROSES` → `VIDEO SIAP` → `TERBIT`.
 
 ## Catatan Episode Lama
 
-`episodes/ep01/` (Palasik, Sumatera Barat) dibuat sebelum alur ini, memakai renderer lokal lama (`src/`, skill `.claude/skills/horor-nusantara-2d`) di Mac. File ep01 dibiarkan apa adanya dan belum punya `ep01_naskah.md`. Episode mulai ep02 mengikuti alur ini.
+`episodes/ep01/` (Palasik, Sumatera Barat) dan `output/ep01_final.mp4` dibuat sebelum alur ini, memakai renderer lokal lama di Mac (folder `src/` dan skill `horor-nusantara-2d`). Renderer dan skill itu sudah dihapus dari repo karena bertentangan dengan Modul A dan B, tapi masih bisa dilihat di riwayat git (commit `ebfc528`). File ep01 dibiarkan apa adanya dan belum punya `ep01_naskah.md`. Episode mulai ep02 mengikuti alur ini.

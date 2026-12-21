@@ -7,4 +7,4 @@ Repo naskah dan alur produksi konten cerita horor (Shorts dan video panjang). Re
 - [Alur Serah Terima per Episode](docs/alur-serah-terima.md), status, folder Drive dan langkah publish
 - Template episode baru: `episodes/_template/`
 
-`episodes/ep01/`, `src/` dan `.claude/skills/horor-nusantara-2d` berasal dari renderer lokal lama dan dibiarkan apa adanya.
+`episodes/ep01/` dibuat dengan renderer lokal lama yang sudah dihapus dari repo (masih ada di riwayat git, commit `ebfc528`). File ep01 dibiarkan apa adanya.
