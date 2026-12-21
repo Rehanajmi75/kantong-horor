@@ -17,6 +17,7 @@ Keputusan Raihan 22 Des 2026: untuk sementara Gemini menghasilkan semuanya, nant
 ## Mulai dari Sini
 
 1. Baca [docs/alur-serah-terima.md](docs/alur-serah-terima.md) untuk status dan langkah serah terima.
+   Prompt kerja per episode ada di [docs/prompt-gemini.md](docs/prompt-gemini.md): Prompt 1 untuk tahap 0–4, Prompt 2 untuk tahap 5–6.
 2. Episode ada di `episodes/epXX/`. Template episode baru ada di `episodes/_template/`.
 3. Gemini hanya mengambil episode yang `epXX_naskah.md`-nya berstatus `LOCKED`.
 4. Buat narasi dulu, lalu simpan `epXX_narasi.wav`, `epXX_narasi.srt` dan `epXX_jeda.txt` di folder Drive episode. Jumlah cutscene dan durasinya mengikuti narasi itu. Subtitle boleh langsung memakai `epXX_narasi.srt`.
