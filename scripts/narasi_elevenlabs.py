@@ -3,7 +3,11 @@
 
 Mode:
   sampel  potongan pembuka (~5 detik) untuk memilih suara. Tanpa --voice-id,
-          dibuat untuk Meraki dan Naya sekaligus.
+          dibuat untuk Meraki dan Naya sekaligus. --voice-id boleh berisi
+          beberapa ID dipisah koma (maksimal 3).
+  cari    tidak membuat audio dan tidak memakai kredit. Mencari suara
+          perempuan berbahasa Indonesia di Voice Library ElevenLabs dan
+          menulis daftarnya di ringkasan run.
   penuh   narasi utuh epXX_narasi.wav. Wajib --voice-id dan naskah LOCKED.
           Ikut dibuat epXX_narasi.srt (satu cue per kalimat) dan epXX_jeda.txt
           (detik mulai-selesai tiap kalimat dan panjang jedanya), dari endpoint
@@ -159,10 +163,53 @@ def ke_wav(mp3_path, wav_path):
     return float(dur)
 
 
+def get_json(url, key):
+    req = urllib.request.Request(url, headers={"xi-api-key": key,
+                                               "Accept": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        sys.exit(f"ElevenLabs menolak ({e.code}): {e.read()[:300]!r}")
+
+
+def cari_suara(key):
+    """Daftar suara perempuan berbahasa Indonesia, tanpa memakai kredit."""
+    milik = {v.get("voice_id") for v in
+             get_json("https://api.elevenlabs.io/v1/voices", key).get("voices", [])}
+    dasar = ("https://api.elevenlabs.io/v1/shared-voices?page_size=50"
+             "&language=id&gender=female")
+    cari = [("terbanyak dipakai", "&sort=usage_character_count_1y"),
+            ("kata kunci narasi", "&use_cases=narrative_story"),
+            ("kata kunci tenang", "&search=calm"),
+            ("kata kunci horor", "&search=horror")]
+    lihat, baris = set(), []
+    for label, q in cari:
+        for v in get_json(dasar + q, key).get("voices", []):
+            vid = v.get("voice_id")
+            if not vid or vid in lihat:
+                continue
+            lihat.add(vid)
+            teks = " ".join(str(v.get("description") or "").split())[:140]
+            baris.append("| {} | `{}` | {} | {} | {} | {} | {} | {} | {} |".format(
+                label, vid, str(v.get("name") or "")[:40].replace("|", "/"),
+                v.get("age") or "", v.get("accent") or "",
+                v.get("descriptive") or "", v.get("use_case") or "",
+                "ya" if vid in milik else "tidak", teks.replace("|", "/")))
+    out = ("### Suara perempuan Bahasa Indonesia (Voice Library)\n\n"
+           "| Cari | ID | Nama | Umur | Aksen | Ciri | Kegunaan | Sudah di akun | Deskripsi |\n"
+           "|---|---|---|---|---|---|---|---|---|\n" + "\n".join(baris) + "\n")
+    print(out)
+    ringkasan = os.environ.get("GITHUB_STEP_SUMMARY")
+    if ringkasan:
+        with open(ringkasan, "a", encoding="utf-8") as f:
+            f.write(out)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--episode", required=True)
-    ap.add_argument("--mode", choices=["sampel", "penuh"], required=True)
+    ap.add_argument("--mode", choices=["sampel", "penuh", "cari"], required=True)
     ap.add_argument("--voice-id", default="")
     ap.add_argument("--model", default="eleven_multilingual_v2")
     ap.add_argument("--jeda", type=float, default=1.0,
@@ -173,8 +220,16 @@ def main():
 
     if not re.fullmatch(r"ep\d{2,3}", a.episode):
         sys.exit("Episode harus seperti ep02")
-    if a.voice_id and not re.fullmatch(r"[A-Za-z0-9]{10,40}", a.voice_id):
+    ids = [v.strip() for v in a.voice_id.split(",") if v.strip()]
+    if any(not re.fullmatch(r"[A-Za-z0-9]{10,40}", v) for v in ids):
         sys.exit("voice_id tidak valid")
+    if len(ids) > (3 if a.mode == "sampel" else 1):
+        sys.exit("Terlalu banyak voice_id")
+    if a.mode == "cari":
+        key = os.environ.get("ELEVENLABS_API_KEY", "")
+        if not key:
+            sys.exit("Secret ELEVENLABS_API_KEY belum diisi di repo ini")
+        return cari_suara(key)
     if not 0 <= a.jeda <= 3:
         sys.exit("--jeda harus 0 sampai 3 detik")
     status, paragraf = baca_naskah(a.episode)
@@ -186,7 +241,7 @@ def main():
             sys.exit(f"Naskah berstatus {status}, bukan LOCKED")
         pilihan = {"narasi": a.voice_id}
     else:
-        pilihan = {"pilihan": a.voice_id} if a.voice_id else SUARA
+        pilihan = {v: v for v in ids} if ids else SUARA
 
     if a.dry_run:
         if a.mode == "sampel":

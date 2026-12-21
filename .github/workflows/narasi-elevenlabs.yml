@@ -11,12 +11,12 @@ on:
         description: "Nomor episode, contoh ep02"
         required: true
       mode:
-        description: "sampel (sekitar 5 detik, untuk memilih suara) atau penuh (narasi utuh)"
+        description: "sampel (sekitar 5 detik, untuk memilih suara), penuh (narasi utuh), atau cari (daftar suara, tanpa kredit)"
         type: choice
-        options: [sampel, penuh]
+        options: [sampel, penuh, cari]
         default: sampel
       voice_id:
-        description: "ID suara ElevenLabs. Kosongkan di mode sampel untuk membuat Meraki dan Naya sekaligus"
+        description: "ID suara ElevenLabs. Mode sampel: kosong = Meraki dan Naya, atau maksimal 3 ID dipisah koma"
         required: false
         default: ""
       model_id:
@@ -47,6 +47,7 @@ jobs:
             --episode "$EPISODE" --mode "$MODE" \
             --voice-id "$VOICE_ID" --model "$MODEL_ID" --out out
       - uses: actions/upload-artifact@v4
+        if: inputs.mode != 'cari'
         with:
           name: narasi-${{ inputs.episode }}-${{ inputs.mode }}
           path: |
