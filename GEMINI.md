@@ -17,4 +17,5 @@ Folder `archive/` berisi konsep produksi video lama yang memakai render lokal. *
 2. Episode ada di `episodes/epXX/`. Template episode baru ada di `episodes/_template/`.
 3. Gemini hanya mengambil episode yang `epXX_naskah.md`-nya berstatus `LOCKED` dan status Serah Terima di `epXX_produksi.md` masih `BELUM`.
 4. Spesifikasi teknis video, audio, subtitle, dan aset mengikuti bagian 6 Modul B.
-5. Jangan commit file video, audio, atau gambar ke repo.
+5. Suara narasi memakai TTS bawaan Gemini dan wajib mengikuti Standar Suara Narator di Modul B bagian 2, tahap 1.
+6. Jangan commit file video, audio, atau gambar ke repo.

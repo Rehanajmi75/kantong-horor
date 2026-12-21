@@ -2,6 +2,7 @@
 
 - Sumber Naskah: `epXX_naskah.md` (LOCKED)
 - Audio TTS: `epXX_narasi.wav` (durasi: [XX,X] dtk)
+- Suara narator: [nama suara bawaan Gemini dan pengaturannya]
 - Jumlah CS: [sesuai peta jeda TTS]
 - Estimasi Kredit Flow: [jumlah CS HERO] × 10 = [XX] kredit
 

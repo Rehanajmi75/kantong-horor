@@ -36,6 +36,30 @@ Proses file naskah yang saya lampirkan mengikuti MODUL B berikut:
 
 1. **Audio TTS & Peta Jeda**\
    Buat file audio narasi sekali jalan (WAV/MP3) sesuai nada di `epXX_naskah.md`. Catat durasi nyata dan jeda antar kalimat—ini jadi patokan durasi setiap CS.
+
+   **Standar Suara Narator** (wajib untuk tahap 1, memakai TTS bawaan Gemini, tanpa ElevenLabs)
+
+   *Karakter suara narator*
+   * Perempuan dewasa, usia sekitar 30-an, penutur asli bahasa Indonesia dengan logat Indonesia yang natural, bukan logat asing atau logat Melayu.
+   * Warna suara: rendah, hangat tapi muram (*somber*), sedikit serak halus, terdengar dekat seperti berbicara langsung ke telinga pendengar.
+   * Kesan keseluruhan: orang yang sedang menceritakan kisah seram di malam hari dengan suara pelan, tenang, dan sedikit takut. Bukan penyiar berita, bukan gaya iklan, tidak ceria, tidak dramatis berlebihan, tidak teatrikal.
+
+   *Cara membaca*
+   * Tempo pelan dan stabil, kira-kira 2 sampai 2,5 kata per detik.
+   * Jeda alami di antara kalimat. Jeda lebih panjang (sekitar 1 detik) di setiap baris kosong naskah, karena itu tanda pergantian adegan.
+   * Pembuka (*hook*) dibaca setengah berbisik untuk menarik perhatian.
+   * Bagian ketegangan naik: suara makin pelan dan tertahan, seperti menahan napas.
+   * Klimaks: bisikan yang jelas dan tegang, jangan berteriak.
+   * Penutup atau ajakan: kembali tenang dan pelan, sedikit misterius.
+   * Istilah dan nama tempat lokal dibaca dengan pelafalan Indonesia yang benar. Kalau naskah punya ejaan khusus di bagian "Referensi Fakta / Pantangan", ikuti ejaan itu.
+
+   *Konsistensi*
+   * Pakai karakter suara yang sama persis untuk semua episode seri ini. Setelah satu suara disetujui, catat nama suara dan pengaturannya di `epXX_produksi.md` dan gunakan lagi untuk episode berikutnya.
+
+   *Uji dulu sebelum satu episode penuh*
+   * Buat 2 sampel pendek sekitar 5 detik dari kalimat pembuka naskah, masing-masing dengan pilihan suara bawaan yang paling cocok dengan deskripsi di atas. Sebutkan nama suaranya, lalu berhenti dan tunggu Raihan memilih.
+   * Setelah disetujui, buat narasi utuh sekali jalan sebagai `epXX_narasi.wav` (WAV, 44,1 kHz). Catat durasi nyata dan jedanya di `epXX_produksi.md`, baru petakan cutscene.
+
 2. **Petakan Titik Cutscene (CS)**\
    Tandai di mana pergantian lokasi, emosi, atau informasi membutuhkan CS baru berdasarkan cerita dan ritme audio. **Jumlah CS sepenuhnya fleksibel mengikuti naskah.**
 3. **Nilai Kategori Tiap CS (HERO vs ATMOSFER)**
