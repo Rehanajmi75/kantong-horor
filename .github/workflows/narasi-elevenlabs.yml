@@ -1,0 +1,52 @@
+name: Narasi ElevenLabs
+
+# Dijalankan manual. Membaca episodes/epXX/epXX_naskah.md dan membuat narasi
+# WAV 44,1 kHz sebagai artifact. Audio tidak pernah di-commit ke repo.
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Nomor episode, contoh ep02"
+        required: true
+      mode:
+        description: "sampel (sekitar 5 detik, untuk memilih suara) atau penuh (narasi utuh)"
+        type: choice
+        options: [sampel, penuh]
+        default: sampel
+      voice_id:
+        description: "ID suara ElevenLabs. Kosongkan di mode sampel untuk membuat Meraki dan Naya sekaligus"
+        required: false
+        default: ""
+      model_id:
+        description: "Model ElevenLabs"
+        required: false
+        default: eleven_multilingual_v2
+
+permissions:
+  contents: read
+
+jobs:
+  narasi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pasang ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Buat narasi
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          EPISODE: ${{ inputs.episode }}
+          MODE: ${{ inputs.mode }}
+          VOICE_ID: ${{ inputs.voice_id }}
+          MODEL_ID: ${{ inputs.model_id }}
+        run: |
+          python3 scripts/narasi_elevenlabs.py \
+            --episode "$EPISODE" --mode "$MODE" \
+            --voice-id "$VOICE_ID" --model "$MODEL_ID" --out out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: narasi-${{ inputs.episode }}-${{ inputs.mode }}
+          path: out/*.wav
+          retention-days: 7
+          if-no-files-found: error

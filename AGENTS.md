@@ -8,14 +8,14 @@ Folder `archive/` berisi konsep produksi video lama yang memakai render lokal. *
 
 ## Pembagian Peran
 
-- **Claude:** mengatur alur keseluruhan, mengelola repo, dan menulis naskah sesuai [Modul A](docs/modul-a-produksi-naskah.md). Setelah video siap, Claude memeriksa dan menerbitkan.
-- **Gemini:** memproduksi video dari naskah berstatus `LOCKED` sesuai [Modul B](docs/modul-b-produksi-video.md). Video final dan semua file media disimpan di Google Drive, lalu link Drive ditulis di `epXX_produksi.md`.
+- **Claude:** mengatur alur keseluruhan, mengelola repo, menulis naskah sesuai [Modul A](docs/modul-a-produksi-naskah.md), membuat narasi final dengan ElevenLabs (`epXX_narasi.wav`) dan daftar suara ambience/efek (`epXX_suara.md`). Setelah video siap, Claude mengerjakan mixing audio final, memeriksa, dan menerbitkan.
+- **Gemini:** memproduksi video **tanpa suara** dari naskah berstatus `LOCKED` dan narasi final Claude, sesuai [Modul B](docs/modul-b-produksi-video.md). Gemini **tidak membuat TTS, musik, atau efek suara**. Video dan semua file gambar/klip disimpan di Google Drive, lalu link Drive ditulis di `epXX_produksi.md`.
 
 ## Mulai dari Sini
 
 1. Baca [docs/alur-serah-terima.md](docs/alur-serah-terima.md) untuk status dan langkah serah terima.
 2. Episode ada di `episodes/epXX/`. Template episode baru ada di `episodes/_template/`.
-3. Gemini hanya mengambil episode yang `epXX_naskah.md`-nya berstatus `LOCKED` dan status Serah Terima di `epXX_produksi.md` masih `BELUM`.
-4. Spesifikasi teknis video, audio, subtitle, dan aset mengikuti bagian 6 Modul B.
-5. Suara narasi memakai TTS bawaan Gemini dan wajib mengikuti Standar Suara Narator di Modul B bagian 2, tahap 1.
+3. Gemini hanya mengambil episode yang `epXX_naskah.md`-nya berstatus `LOCKED` dan status Serah Terima di `epXX_produksi.md` sudah `NARASI SIAP`.
+4. Jumlah cutscene dan durasinya mengikuti narasi `epXX_narasi.wav` di folder Drive episode.
+5. Spesifikasi teknis video, subtitle, dan aset mengikuti bagian 6 Modul B. Video dari Gemini diekspor tanpa trek audio.
 6. Jangan commit file video, audio, atau gambar ke repo.

@@ -1,6 +1,8 @@
 # MODUL B — Produksi Video 2D Hybrid (Hemat Kredit Google Flow)
 
-Modul ini menerima **1 file `epXX_naskah.md` yang sudah berstatus `LOCKED`** dari Modul A, lalu mengolahnya menjadi video vertikal **9:16 MP4** dengan alur 6 tahap yang hemat kredit dan anti-statis.
+Modul ini menerima **1 file `epXX_naskah.md` yang sudah berstatus `LOCKED`** dari Modul A beserta **narasi final `epXX_narasi.wav` buatan Claude**, lalu mengolahnya menjadi video vertikal **9:16 MP4 tanpa suara** yang pas dengan narasi, dengan alur 6 tahap yang hemat kredit dan anti-statis.
+
+**Pembagian kerja:** Claude membuat narasi final (ElevenLabs) dan daftar suara ambience/efek (`epXX_suara.md`), lalu mengerjakan mixing audio final dan publish. Gemini mengerjakan tahap 1–6 di bawah dan **tidak membuat TTS, musik, atau efek suara**.
 
 ---
 
@@ -8,9 +10,10 @@ Modul ini menerima **1 file `epXX_naskah.md` yang sudah berstatus `LOCKED`** dar
 
 ```text
 Proses file naskah yang saya lampirkan mengikuti MODUL B berikut:
-1. Buat audio TTS narasi terlebih dahulu dari naskah tersebut dan catat durasi
-   serta jeda aslinya (jangan menebak durasi sebelum audio jadi).
-2. Dari alur cerita dan jeda audio TTS, petakan titik cutscene (CS). JANGAN
+1. Ambil narasi final epXX_narasi.wav buatan Claude dari folder Drive episode
+   (jangan membuat TTS sendiri). Ukur durasi serta jeda aslinya (jangan
+   menebak durasi).
+2. Dari alur cerita dan jeda narasi, petakan titik cutscene (CS). JANGAN
    mematok jumlah CS secara kaku (misalnya harus 10 CS).
 3. Nilai setiap CS satu per satu:
    - [HERO — Google Flow]: CS yang membutuhkan gerakan objek/karakter asli
@@ -25,40 +28,35 @@ Proses file naskah yang saya lampirkan mengikuti MODUL B berikut:
    krusial dulu di Google Flow sebelum lanjut ke CS HERO lainnya. Prompt
    Image-to-Video fokus pada GERAKAN OBJEK/KARAKTER (bukan sekadar zoom
    kamera), tanpa teks/subtitle di dalam video, dan tanpa darah/gore.
-6. Siapkan daftar subtitle zona aman (minimal 160 px di atas tepi bawah layar).
+6. Rakit video tanpa suara yang durasinya pas dengan narasi, lalu tempel
+   subtitle zona aman (minimal 160 px di atas tepi bawah layar).
 ```
 
 ---
 
 ## 2. Alur Eksekusi 6 Tahap
 
-`1. Audio TTS & Jeda` → `2. Petakan CS` → `3. Nilai CS (HERO vs ATMOSFER)` → `4. Generate & Cek Semua Gambar` → `5. Produksi Video per CS (Tes 1 HERO Dulu)` → `6. Rakit + Sound Bed + Subtitle`
+`1. Terima Narasi & Peta Jeda` → `2. Petakan CS` → `3. Nilai CS (HERO vs ATMOSFER)` → `4. Generate & Cek Semua Gambar` → `5. Produksi Video per CS (Tes 1 HERO Dulu)` → `6. Rakit Video Tanpa Suara + Subtitle`
 
-1. **Audio TTS & Peta Jeda**\
-   Buat file audio narasi sekali jalan (WAV/MP3) sesuai nada di `epXX_naskah.md`. Catat durasi nyata dan jeda antar kalimat—ini jadi patokan durasi setiap CS.
+1. **Terima Narasi & Peta Jeda**\
+   Narasi final dibuat Claude sesuai **Standar Suara Narator** di bawah, lalu ditaruh di folder Drive episode sebagai `epXX_narasi.wav`. Gemini **tidak membuat TTS**. Ukur durasi nyata dan jeda antar kalimat dari file ini—ini jadi patokan durasi setiap CS.
 
-   **Standar Suara Narator** (wajib untuk tahap 1, memakai TTS bawaan Gemini, tanpa ElevenLabs)
+   **Standar Suara Narator** (dikerjakan Claude dengan ElevenLabs)
 
-   *Karakter suara narator*
-   * Perempuan dewasa, usia sekitar 30-an, penutur asli bahasa Indonesia dengan logat Indonesia yang natural, bukan logat asing atau logat Melayu.
-   * Warna suara: rendah, hangat tapi muram (*somber*), sedikit serak halus, terdengar dekat seperti berbicara langsung ke telinga pendengar.
-   * Kesan keseluruhan: orang yang sedang menceritakan kisah seram di malam hari dengan suara pelan, tenang, dan sedikit takut. Bukan penyiar berita, bukan gaya iklan, tidak ceria, tidak dramatis berlebihan, tidak teatrikal.
+   *Suara*
+   * ElevenLabs, **bukan** suara `re-v1`. Logat Indonesia yang natural.
+   * Pilihan awal: **Meraki** (`OKanSStS6li6xyU1WdXa`) atau **Naya** (`zd0hd2egR1Q6EzSLTzCp`). Claude membuat sampel sekitar 5 detik untuk masing-masing, lalu Raihan memilih.
+   * Setelah dipilih, pakai suara yang sama persis untuk semua episode. Catat nama dan ID suara di `epXX_produksi.md`.
 
-   *Cara membaca*
+   *Karakter dan cara membaca*
+   * Rendah, hangat tapi muram (*somber*), setengah berbisik, terdengar dekat seperti berbicara langsung ke telinga pendengar. Bukan penyiar berita, bukan gaya iklan, tidak ceria, tidak teatrikal.
    * Tempo pelan dan stabil, kira-kira 2 sampai 2,5 kata per detik.
    * Jeda alami di antara kalimat. Jeda lebih panjang (sekitar 1 detik) di setiap baris kosong naskah, karena itu tanda pergantian adegan.
-   * Pembuka (*hook*) dibaca setengah berbisik untuk menarik perhatian.
-   * Bagian ketegangan naik: suara makin pelan dan tertahan, seperti menahan napas.
-   * Klimaks: bisikan yang jelas dan tegang, jangan berteriak.
-   * Penutup atau ajakan: kembali tenang dan pelan, sedikit misterius.
-   * Istilah dan nama tempat lokal dibaca dengan pelafalan Indonesia yang benar. Kalau naskah punya ejaan khusus di bagian "Referensi Fakta / Pantangan", ikuti ejaan itu.
+   * Klimaks: bisikan yang jelas dan tegang, jangan berteriak. Penutup: kembali tenang, sedikit misterius.
+   * Istilah dan nama tempat lokal dibaca dengan pelafalan Indonesia yang benar, mengikuti ejaan di bagian "Referensi Fakta / Pantangan" naskah bila ada.
 
-   *Konsistensi*
-   * Pakai karakter suara yang sama persis untuk semua episode seri ini. Setelah satu suara disetujui, catat nama suara dan pengaturannya di `epXX_produksi.md` dan gunakan lagi untuk episode berikutnya.
-
-   *Uji dulu sebelum satu episode penuh*
-   * Buat 2 sampel pendek sekitar 5 detik dari kalimat pembuka naskah, masing-masing dengan pilihan suara bawaan yang paling cocok dengan deskripsi di atas. Sebutkan nama suaranya, lalu berhenti dan tunggu Raihan memilih.
-   * Setelah disetujui, buat narasi utuh sekali jalan sebagai `epXX_narasi.wav` (WAV, 44,1 kHz). Catat durasi nyata dan jedanya di `epXX_produksi.md`, baru petakan cutscene.
+   *File*
+   * `epXX_narasi.wav` — WAV 44,1 kHz, mono, 1 file utuh per episode, dibuat dengan workflow `.github/workflows/narasi-elevenlabs.yml`. File audio tidak pernah di-commit ke repo.
 
 2. **Petakan Titik Cutscene (CS)**\
    Tandai di mana pergantian lokasi, emosi, atau informasi membutuhkan CS baru berdasarkan cerita dan ritme audio. **Jumlah CS sepenuhnya fleksibel mengikuti naskah.**
@@ -77,11 +75,11 @@ Proses file naskah yang saya lampirkan mengikuti MODUL B berikut:
    * **Checkpoint HERO:** jalankan **1 CS HERO paling krusial dulu** di Google Flow (mode *Image-to-Video*, `Output Count = 1`, *Veo 3.1 Lite 720p — 8 detik*, matikan suara bawaan klip). Jika gerak & gayanya pas, baru lanjut ke CS HERO sisanya.
    * *Opsional draf:* untuk adegan sulit, tes di **Omni Flash 1.2 (360p, 1 kredit/detik)** dulu; jika cocok baru render 720p (**3 kredit/detik**) lalu *upscale* 1080p (gratis untuk klip ≤10 detik di paket berbayar).
    * **ATMOSFER:** render paralel secara lokal (Python/`ffmpeg` atau editor) dengan gerak kamera lambat + lapisan partikel. Simpan sebagai `CS01_ATMOSFER.mp4`, `CS05_HERO_flow.mp4`, dst.
-6. **Rakit, Sound Bed & Subtitle**
-   * Susun semua CS berurutan mengikuti jeda audio TTS.
-   * Tambahkan *sound bed* tipis (drone rendah, hujan, efek ketukan/jantung).
+6. **Rakit Video Tanpa Suara & Subtitle**
+   * Susun semua CS berurutan mengikuti jeda narasi `epXX_narasi.wav`. Durasi video sama dengan durasi narasi (ditambah *fade-out* akhir).
+   * **Jangan** menambahkan narasi, musik, *sound bed*, atau efek suara. *Sound bed* dan efek dikerjakan Claude saat mixing final berdasarkan `epXX_suara.md`.
    * Tempel subtitle di **sepertiga bawah, minimal 160 px di atas tepi bawah layar** (zona aman TikTok/Reels/Shorts).
-   * Ekspor **9:16 MP4 (H.264, `yuv420p`, 24 fps, AAC 44,1 kHz)**.
+   * Ekspor **9:16 MP4 (H.264, `yuv420p`, 24 fps) tanpa trek audio** sebagai `epXX_video_tanpa_suara.mp4`.
 
 ---
 
@@ -121,15 +119,15 @@ Proses file naskah yang saya lampirkan mengikuti MODUL B berikut:
 # Produksi Video — [Nama Seri] Ep XX: [Judul]
 
 - Sumber Naskah: `epXX_naskah.md` (LOCKED)
-- Audio TTS: `epXX_narasi.wav` (durasi: [XX,X] dtk)
-- Jumlah CS: [sesuai peta jeda TTS]
+- Narasi (dari Claude): `epXX_narasi.wav` (durasi: [XX,X] dtk)
+- Jumlah CS: [sesuai peta jeda narasi]
 - Estimasi Kredit Flow: [jumlah CS HERO] × 10 = [XX] kredit
 
 ## Style Bible Singkat
 [4–6 baris aturan gaya visual, pencahayaan, dan larangan teks/gore]
 
 ## Peta & Penilaian Cutscene
-| CS | Rentang TTS | Durasi | Kategori | File Gambar / Klip | Alasan & Fokus Gerakan | Subtitle (di atas 160 px) |
+| CS | Rentang Narasi | Durasi | Kategori | File Gambar / Klip | Alasan & Fokus Gerakan | Subtitle (di atas 160 px) |
 |---|---|---|---|---|---|---|
 | 01 | 0.0–... | [dtk] | ATMOSFER / HERO | `CS01_ATMOSFER.png` | ... | ... |
 
@@ -143,6 +141,8 @@ Proses file naskah yang saya lampirkan mengikuti MODUL B berikut:
 ## 6. Standar Spesifikasi Teknis Final
 
 Gunakan spesifikasi ini sebagai patokan ekspor agar seluruh episode seragam, jernih di layar HP, dan siap unggah ke TikTok, YouTube Shorts, maupun Instagram Reels.
+
+Video dari Gemini (`epXX_video_tanpa_suara.mp4`) memenuhi bagian Video Final, Subtitle, dan Aset, **tanpa trek audio**. Bagian Audio Final dikerjakan Claude saat mixing, lalu digabung dengan video menjadi `epXX_final.mp4`.
 
 ### Video Final (MP4)
 
@@ -162,7 +162,7 @@ Gunakan spesifikasi ini sebagai patokan ekspor agar seluruh episode seragam, jer
 | **Codec & Sample Rate** | **AAC** · **44,1 kHz** (atau 48 kHz) |
 | **Channel & Bitrate** | **Mono** (narasi saja) atau **Stereo** (dengan *sound bed*) · **128–192 kbps** |
 | **Loudness Target** | **-14 s/d -16 LUFS** (aman untuk platform video pendek) |
-| **Balancing Audio** | Narasi TTS dominan & jernih; *sound bed* (drone/hujan/SFX) **tipis di latar belakang** (sekitar **-18 s/d -24 dB** di bawah narasi) |
+| **Balancing Audio** | Narasi dominan & jernih; *sound bed* (drone/hujan/SFX) **tipis di latar belakang** (sekitar **-18 s/d -24 dB** di bawah narasi) |
 
 ### Subtitle & Zona Aman
 
@@ -177,6 +177,6 @@ Gunakan spesifikasi ini sebagai patokan ekspor agar seluruh episode seragam, jer
 | Aset | Format Standar |
 | --- | --- |
 | **Gambar Kunci (`CSXX_*.png` / `.jpg`)** | Vertikal **9:16**, minimal `720×1280` (ideal `1080×1920`), **tanpa teks/watermark** |
-| **Audio Narasi TTS (`epXX_narasi.wav`)** | **WAV** (24 kHz atau 44,1 kHz, *uncompressed*), 1 file utuh per episode |
-| **Klip CS HERO (`CSXX_HERO_flow.mp4`)** | Vertikal **9:16**, **suara bawaan dimatikan**, durasi ≥ durasi segmen TTS-nya |
-| **Klip CS ATMOSFER (`CSXX_ATMOSFER.mp4`)** | Vertikal **9:16**, **24 fps**, durasi persis mengikuti rentang segmen TTS-nya |
+| **Narasi Final (`epXX_narasi.wav`, dari Claude)** | **WAV** 44,1 kHz, mono, *uncompressed*, 1 file utuh per episode |
+| **Klip CS HERO (`CSXX_HERO_flow.mp4`)** | Vertikal **9:16**, **suara bawaan dimatikan**, durasi ≥ durasi segmen narasinya |
+| **Klip CS ATMOSFER (`CSXX_ATMOSFER.mp4`)** | Vertikal **9:16**, **24 fps**, durasi persis mengikuti rentang segmen narasinya |
