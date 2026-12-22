@@ -1,4 +1,4 @@
-# Produksi Video — Horor Nusantara Ep 02: Kuntilanak dan Asal Nama Pontianak (Kalimantan Barat)
+# Produksi Video — Horor Nusantara Ep 02: Indalau (Kalimantan Utara)
 
 - Sumber Naskah: `ep02_naskah.md` (LOCKED)
 - Narasi (TTS Gemini): `ep02_narasi.wav` (durasi: [XX,X] dtk)

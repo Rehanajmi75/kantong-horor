@@ -1,42 +1,40 @@
-# Horor Nusantara Ep 02: Kuntilanak dan Asal Nama Pontianak (Kalimantan Barat)
+# Horor Nusantara Ep 02: Indalau (Kalimantan Utara)
 
 - Status: DRAFT  <!-- ubah ke LOCKED jika sudah disetujui Raihan -->
-- Tema / Emosi Utama: misterius, mencekam, ditutup dengan rasa penasaran
+- Tema / Emosi Utama: cemas, misterius, merinding di akhir
 - Nada Suara TTS: perempuan Indonesia, pelan, rendah, setengah berbisik (Standar Suara Narator, Modul B tahap 1, suara sama dengan ep01)
-- Perkiraan Panjang: 168 kata, sekitar 95–110 detik dengan jeda (patokan ep01: 183 kata menjadi 115 detik di TTS Gemini)
-- Catatan Hook / CTA: hook kalimat pertama berupa klaim yang bikin penasaran ("kota yang namanya diambil dari nama hantu"), nama kota baru dibuka di paragraf 8. Penutup memberi kepercayaan warga yang membuat merinding, lalu ajakan bercerita di komentar dan pertanyaan provinsi berikutnya.
+- Perkiraan Panjang: 174 kata, sekitar 100–110 detik dengan jeda (patokan ep01: 183 kata menjadi 115 detik di TTS Gemini)
+- Catatan Hook / CTA: hook kalimat pertama berupa kebiasaan yang aneh (anak hilang dicari di pohon berduri), nama Indalau baru dibuka di paragraf 6. Penutup memberi jejak misterius (daun belungis di rambut) dan kalimat si anak, lalu ajakan bercerita soal larangan main saat magrib dan pertanyaan provinsi berikutnya.
 
 ## Ringkasan Cerita (1–2 kalimat)
-Tahun 1771, rombongan Syarif Abdurrahman Alkadrie menyusuri Sungai Kapuas pada malam hari dan diganggu tawa perempuan dari hutan, sampai ia memerintahkan meriam ditembakkan. Di dekat tempat peluru jatuh berdiri masjid dan istana, dan pemukiman itu dikenal sebagai Pontianak, yang konon berasal dari kata puntianak.
+Seorang anak di Tarakan hilang saat magrib dan dicari warga semalaman sampai ke rimbunan belungis di tepi hutan. Menjelang subuh ia ditemukan tertidur di kolong rumahnya sendiri, tanpa goresan, dengan sehelai daun belungis di rambutnya.
 
 ## Naskah Narasi Lengkap (Siap Baca TTS)
-Ada satu kota di Indonesia yang konon namanya diambil dari nama hantu.
+Di Tarakan, kalau ada anak kecil hilang saat magrib, orang tua tidak hanya mencarinya di jalan. Mereka juga mencarinya di rimbunan pohon berduri.
 
-Tahun 1771, di Kalimantan Barat. Rombongan perahu Syarif Abdurrahman Alkadrie menyusuri Sungai Kapuas, mencari tempat untuk membuka pemukiman baru.
+Sore itu, di sebuah kampung di Pulau Tarakan, Kalimantan Utara, seorang anak berumur lima tahun masih bermain di halaman rumah panggung.
 
-Malam turun. Hutan di kiri dan kanan sungai gelap pekat. Hanya bunyi dayung yang terdengar.
+Azan magrib terdengar. Ibunya memanggil dari jendela. Tidak ada jawaban. Halaman sudah kosong.
 
-Lalu, dari balik pepohonan, terdengar tawa perempuan. Pelan... kemudian melengking. Padahal tidak ada satu rumah pun di tepi sungai itu.
+Warga keluar membawa senter. Nama anak itu dipanggil berulang kali, dari ujung kampung sampai ke tepi hutan.
 
-Tawa itu berpindah. Kadang di depan perahu, kadang tepat di belakang. Para pendayung tidak berani menoleh.
+Di tepi hutan, ada rimbunan pohon belungis. Daunnya seperti palem, tapi penuh duri. Malam itu daunnya bergoyang. Padahal tidak ada angin.
 
-Orang Melayu menyebutnya puntianak. Perempuan berbaju putih, berambut panjang, yang konon tinggal di pohon-pohon tinggi.
+Warga Tarakan menyebutnya Indalau. Sosok yang konon suka menyembunyikan anak kecil di dalam rimbunan belungis. Tidak ada yang tahu wujudnya.
 
-Syarif Abdurrahman memerintahkan meriam ditembakkan ke arah hutan. Dentumannya menggema di atas air. Lalu... hening.
+Menjelang subuh, anak itu ditemukan. Tertidur pulas di kolong rumahnya sendiri. Tempat yang sudah diperiksa berkali-kali semalam.
 
-Di dekat tempat peluru itu jatuh, berdiri masjid dan istana. Pemukiman itu kemudian dikenal dengan nama Pontianak.
+Tubuhnya tidak tergores sedikit pun. Tapi di rambutnya terselip sehelai daun belungis yang berduri.
 
-Sejarawan punya penjelasan lain. Mungkin yang tertawa di hutan itu perompak yang bersembunyi. Tapi warga di tepi Kapuas masih berpesan, kalau tawanya terdengar jauh, justru dia sedang dekat.
+Saat ditanya, ia hanya menjawab pelan. Tadi ada yang mengajak main... di dalam pohon.
 
-Kamu pernah dengar tawa itu? Tulis di komentar. Provinsi mana berikutnya?
+Di kampungmu, anak-anak juga dilarang main saat magrib? Tulis di komentar. Provinsi mana berikutnya?
 
 ## Referensi Fakta / Pantangan (Opsional)
-- Tanpa darah dan gore. Kuntilanak hanya terdengar tertawa dan digambarkan berbaju putih dan berambut panjang. Tidak ada korban, tidak ada serangan. Aman untuk YouTube Shorts, TikTok dan Reels.
-- Fakta yang dicek: Pontianak berdiri 23 Oktober 1771, dibuka oleh rombongan Syarif Abdurrahman Alkadrie di pertemuan Sungai Kapuas, Kapuas Kecil dan Landak. Menurut kisah yang beredar, ia diganggu kuntilanak di Sungai Kapuas dan menembakkan meriam, dan di tempat peluru jatuh didirikan Masjid Jami Sultan dan Keraton Kadriyah. Sumber: detik.com, "Sejarah Kota Pontianak yang Berulang Tahun ke-254" (https://www.detik.com/kalimantan/wisata/d-8174793/sejarah-kota-pontianak-yang-berulang-tahun-ke-254) dan "Nama Pontianak dan Cerita Kuntilanak" (https://www.detik.com/kalimantan/budaya/d-8578866/nama-pontianak-dan-cerita-kuntilanak).
-- Versi lain asal nama (disebut di paragraf 9 lewat "penjelasan lain"): suara hantu itu sebenarnya perompak yang bersembunyi di hutan, nama dari pohon punti, atau dari kata "pontian" (tempat singgah). Sumber yang sama.
-- Ia baru dinobatkan sebagai sultan bertahun-tahun setelah 1771, jadi naskah menyebutnya "Syarif Abdurrahman", bukan "Sultan".
-- "Puntianak" adalah sebutan Melayu untuk kuntilanak. Ciri baju putih, rambut panjang, tinggal di pohon tinggi adalah gambaran rakyat yang umum, disampaikan dengan "konon".
-- "Kalau tawanya terdengar jauh, justru dia sedang dekat" adalah kepercayaan populer tentang kuntilanak, belum dicek ke sumber tertulis.
-- Pemukiman di dalam naskah ditulis "kemudian dikenal dengan nama Pontianak" karena asal nama masih diperdebatkan.
-- Tidak menyinggung suku atau agama. Masjid dan istana disebut sebagai bangunan bersejarah, tanpa penilaian.
-- Ejaan TTS: Syarif Abdurrahman Alkadrie (sya-rif ab-dur-rah-man al-kad-ri), Kapuas, puntianak, Pontianak. "Pelan... kemudian melengking" dan "Lalu... hening" sengaja memakai titik tiga untuk jeda.
+- Tanpa darah dan gore. Anak selamat dan tidak terluka. Tidak ada jeritan atau kekerasan. Aman untuk YouTube Shorts, TikTok dan Reels.
+- **Yang berasal dari sumber tertulis (cerita rakyat, disampaikan sebagai "konon"):** Indalau adalah sosok yang suka menyembunyikan anak kecil di rimbunan pohon belungis. Belungis mirip pohon palem, tetapi daunnya berduri. Menurut cerita masyarakat Tarakan, dulu banyak anak kecil ditemukan tertidur di kolong rumah dan di bawah pepohonan, dan warga menduga mereka disembunyikan Indalau. Sumber: Djawanews, "Cerita Mitos Kota Tarakan: Dari Hantu Siad hingga Indalau", Carla Padmasari, 17 Des 2019 (https://www.djawanews.com/serba-serbi/cerita-mitos-kota-tarakan-dari-hantu-siad-hingga-indalau-8029).
+- **Yang belum dicek atau hanya dari judul sumber:** Indalau disebut sebagai cerita rakyat suku Tidung di Tarakan (dari judul video YouTube dan artikel Kompasiana yang isinya tidak bisa kubaca). Karena itu naskah menulis "warga Tarakan", tidak menyebut suku.
+- **Rekaan (bukan dari sumber):** anak lima tahun, rumah panggung, ibu memanggil dari jendela, warga mencari dengan senter, daun bergoyang tanpa angin, kolong yang sudah diperiksa, daun belungis di rambut, dan jawaban "ada yang mengajak main di dalam pohon". Semua disusun dari inti cerita rakyat di atas.
+- Wujud Indalau tidak dijelaskan di sumber, jadi naskah menulis "tidak ada yang tahu wujudnya". Visual sebaiknya tidak menampilkan sosok yang jelas, cukup daun bergoyang, bayangan di sela duri, atau tangan kecil yang ditarik masuk ke rimbunan.
+- Larangan main saat magrib di CTA adalah larangan umum di banyak daerah. Di Tarakan, sumber yang sama juga menyebut hantu Aki Ungkung yang dipakai orang tua untuk menakut-nakuti anak yang masih bermain saat magrib.
+- Ejaan TTS: Tarakan, Indalau (in-da-lau), belungis (be-lu-ngis), magrib, kolong. "Tadi ada yang mengajak main... di dalam pohon" sengaja memakai titik tiga untuk jeda sebelum kata terakhir.

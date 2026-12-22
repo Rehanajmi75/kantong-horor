@@ -1,4 +1,4 @@
-# Daftar Suara — Horor Nusantara Ep 02: Kuntilanak dan Asal Nama Pontianak (Kalimantan Barat)
+# Daftar Suara — Horor Nusantara Ep 02: Indalau (Kalimantan Utara)
 
 <!-- Usulan dari Claude. Untuk sementara Gemini yang membuat dan mencampur ambience dan efek, dan boleh memakai daftar ini sebagai acuan. -->
 
@@ -17,26 +17,26 @@
 ## Ambience (Latar)
 | No | Rentang Narasi | Suasana | Suara | File | Sumber & Lisensi | Level |
 |---|---|---|---|---|---|---|
-| A1 | Paragraf 1 ("Ada satu kota...") | pembuka, sunyi dan berat | drone rendah gelap, fade-in 1 dtk | `A1_drone.wav` | belum dicari | -24 dB |
-| A2 | Paragraf 2–7 ("Tahun 1771..." sampai "Dentumannya menggema di atas air.") | sungai besar di tengah hutan tropis malam | aliran sungai tenang, jangkrik dan katak, serangga hutan | `A2_sungai_hutan.wav` | belum dicari | -22 dB |
-| A3 | Paragraf 2–5 (di bawah A2) | di atas perahu kayu | air menepuk lambung perahu, derit kayu pelan | `A3_perahu.wav` | belum dicari | -26 dB |
-| A4 | Paragraf 4 ("Lalu, dari balik pepohonan...") sampai paragraf 6 | ketegangan naik | serangga A2 diturunkan pelan ke hampir hening, drone A1 naik | (pakai A1 dan A2) | - | A2 -30 dB, A1 -20 dB |
-| A5 | Paragraf 8 ("Di dekat tempat peluru itu jatuh...") | pagi, pemukiman baru | sungai tenang, burung pagi jauh | `A5_pagi_sungai.wav` | belum dicari | -24 dB |
-| A6 | Paragraf 9–10 ("Sejarawan..." sampai CTA) | kembali ke malam, penutup | malam di tepi sungai tipis, drone A1, fade-out 2 dtk | (pakai A1 dan A2) | - | -26 dB |
+| A1 | Paragraf 1 ("Di Tarakan, kalau ada anak kecil hilang...") | pembuka, sunyi dan berat | drone rendah gelap, fade-in 1 dtk | `A1_drone.wav` | belum dicari | -24 dB |
+| A2 | Paragraf 2 ("Sore itu...") | sore di kampung pesisir | anak-anak bermain jauh, ayam, angin laut tipis | `A2_sore_kampung.wav` | belum dicari | -24 dB |
+| A3 | Paragraf 3–6 ("Azan magrib terdengar..." sampai "...tidak ada yang tahu wujudnya.") | malam di tepi hutan | jangkrik, serangga hutan, katak jauh | `A3_malam_hutan.wav` | belum dicari | -22 dB |
+| A4 | Paragraf 5 ("Malam itu daunnya bergoyang.") sampai paragraf 6 | ketegangan naik | serangga A3 diturunkan pelan ke hampir hening, drone A1 naik | (pakai A1 dan A3) | - | A3 -30 dB, A1 -20 dB |
+| A5 | Paragraf 7–8 ("Menjelang subuh...") | subuh, lega tapi janggal | burung subuh jauh, embun menetes, A1 sangat tipis | `A5_subuh.wav` | belum dicari | -24 dB |
+| A6 | Paragraf 9–10 (jawaban anak sampai CTA) | penutup | drone A1 kembali, fade-out 2 dtk | (pakai A1) | - | -26 dB |
 
 ## Efek (SFX)
 | No | Kutipan Naskah | Detik di Narasi | Efek | File | Sumber & Lisensi | Level |
 |---|---|---|---|---|---|---|
-| S1 | "Hanya bunyi dayung yang terdengar." | di kata "dayung" dan sesudahnya | 2–3 kayuhan dayung di air, berirama pelan | `S1_dayung.wav` | belum dicari | -20 dB |
-| S2 | "...terdengar tawa perempuan. Pelan..." | di jeda setelah "Pelan..." | tawa perempuan pelan dan jauh, bergema di hutan (bukan jeritan) | `S2_tawa_jauh.wav` | belum dicari | -22 dB |
-| S3 | "...kemudian melengking." | di jeda setelah kalimat | tawa yang naik melengking singkat, lalu putus | `S3_tawa_lengking.wav` | belum dicari | -20 dB |
-| S4 | "Kadang di depan perahu, kadang tepat di belakang." | di sela dua frasa | tawa tipis dipan dari kiri ke kanan (depan ke belakang) | `S4_tawa_pindah.wav` | belum dicari | -24 dB |
-| S5 | "Para pendayung tidak berani menoleh." | di jeda setelah kalimat | dayung berhenti, tetes air dari dayung | `S5_dayung_berhenti.wav` | belum dicari | -22 dB |
-| S6 | "Dentumannya menggema di atas air." | tepat di kata "Dentumannya" | dentuman meriam kuno dengan gema panjang di atas sungai | `S6_meriam.wav` | belum dicari | -16 dB |
-| S7 | "Lalu... hening." | di jeda "Lalu..." | semua latar dipotong 1–2 dtk, hanya sisa gema S6 | (potong A2) | - | - |
-| S8 | "...justru dia sedang dekat." | di jeda setelah kalimat | satu tawa pelan sangat dekat, seperti di telinga, lalu hening | `S8_tawa_dekat.wav` | belum dicari | -20 dB |
+| S1 | "Azan magrib terdengar." | sebelum dan di bawah kalimat | azan dari kejauhan, sangat pelan dan bergema (cukup beberapa detik awal, tidak dipotong kasar) | `S1_azan_jauh.wav` | belum dicari | -26 dB |
+| S2 | "Ibunya memanggil dari jendela." | di jeda setelah kalimat | jendela kayu dibuka, derit engsel | `S2_jendela.wav` | belum dicari | -22 dB |
+| S3 | "Tidak ada jawaban. Halaman sudah kosong." | di jeda setelah kalimat | ayunan tali atau bola yang masih bergulir pelan, lalu diam | `S3_halaman_kosong.wav` | belum dicari | -24 dB |
+| S4 | "Warga keluar membawa senter." | di jeda setelah kalimat | langkah beberapa orang di tanah dan papan kayu, panggilan samar tanpa kata jelas | `S4_warga_mencari.wav` | belum dicari | -24 dB |
+| S5 | "Malam itu daunnya bergoyang." | di kata "bergoyang" | gesekan daun berduri yang rapat, pelan | `S5_daun_berduri.wav` | belum dicari | -20 dB |
+| S6 | "Padahal tidak ada angin." | di jeda setelah kalimat | semua latar dipotong 1 dtk, hanya sisa gesekan S5 | (potong A3) | - | - |
+| S7 | "Tertidur pulas di kolong rumahnya sendiri." | di jeda setelah kalimat | napas anak tidur yang tenang | `S7_napas_tidur.wav` | belum dicari | -24 dB |
+| S8 | "Tadi ada yang mengajak main..." | di jeda titik tiga | tawa kecil anak yang sangat samar dari arah lain, lalu hening | `S8_tawa_samar.wav` | belum dicari | -24 dB |
 
 ## Catatan
-- Tidak ada jeritan atau suara yang mengagetkan terlalu keras, kecuali dentuman meriam S6. Jaga S6 di bawah narasi dan tidak memotong kata.
-- Tawa S2, S3, S4 dan S8 sebaiknya dari satu sumber suara yang sama supaya terdengar seperti satu sosok.
+- Tidak ada jeritan, tangis keras atau suara yang mengagetkan. Ketegangan dibangun dari hening dan gesekan daun.
+- Azan S1 diperlakukan dengan hormat: pelan, dari jauh, tidak dipotong di tengah lafaz secara kasar dan tidak diberi efek seram.
 - Detik tiap efek diambil dari `ep02_jeda.txt` setelah narasi final dibuat, lalu tabel ini diperbarui.
