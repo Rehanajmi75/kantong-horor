@@ -1,6 +1,6 @@
 # Horor Nusantara Ep 02: Indalau (Kalimantan Utara)
 
-- Status: DRAFT  <!-- ubah ke LOCKED jika sudah disetujui Raihan -->
+- Status: LOCKED  <!-- dikunci Raihan 23 Des 2026; isi narasi tidak diubah tanpa persetujuan Raihan -->
 - Tema / Emosi Utama: cemas, misterius, merinding di akhir
 - Nada Suara TTS: perempuan Indonesia, pelan, rendah, setengah berbisik (Standar Suara Narator, Modul B tahap 1, suara sama dengan ep01)
 - Perkiraan Panjang: 174 kata, sekitar 100–110 detik dengan jeda (patokan ep01: 183 kata menjadi 115 detik di TTS Gemini)
