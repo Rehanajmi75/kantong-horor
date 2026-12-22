@@ -3,7 +3,7 @@
 - Sumber Naskah: `ep02_naskah.md` (LOCKED)
 - Narasi (TTS Gemini): `ep02_narasi.wav` (status: **BELUM DIRENDER** — estimasi durasi ~105–110 dtk untuk 174 kata; patokan ep01: 183 kata = 115 dtk)
 - Waktu Kalimat (dari Gemini): `ep02_jeda.txt`, `ep02_narasi.srt` (**BELUM DIRENDER** — menunggu `ep02_narasi.wav`)
-- Suara narator: Target **Kore** (perempuan Indonesia, pelan, rendah, hangat-muram/*somber*, setengah berbisik, tempo 2–2,5 kata/dtk, jeda ~1 dtk antar paragraf). *(Catatan konsistensi: `ep01_produksi_V2` mencatat `Leda` dengan alternatif `Kore` pada model `gemini-2.5-flash-preview-tts` — mohon konfirmasi final di bagian Daftar Keputusan.)*
+- Suara narator: **Leda** (disamakan dengan `ep01_produksi_V2`, keputusan Raihan 23 Des 2026) — Gemini TTS (`gemini-2.5-flash-preview-tts`, alternatif uji: `Kore`), Bahasa Indonesia natural, perempuan, pelan, rendah, hangat-muram (*somber*), setengah berbisik, tempo 2–2,5 kata/dtk, jeda ~1 dtk antar paragraf.
 - Kendala TTS di sesi ini: Antigravity tidak memiliki tool TTS bawaan / API key Gemini TTS yang terpasang pada sesi ini, sehingga `ep02_narasi.wav`, `ep02_jeda.txt`, dan `ep02_narasi.srt` belum bisa dirender di sini (sesuai instruksi `docs/prompt-gemini.md` poin 1: lanjut ke poin 2–5 lalu laporkan).
 - Jumlah CS: **11 Cutscene** (`CS01`–`CS11`, mengikuti alur 10 paragraf; paragraf 5 dipecah menjadi 2 CS — close-up duri diam `CS05` dan momen daun bergoyang tanpa angin `CS06` — agar tensi lebih kuat)
 - Estimasi Kredit Flow: **4 CS HERO × 10 = 40 kredit** (`CS04`, `CS06`, `CS07`, `CS10`). 7 CS lainnya (`CS01`, `CS02`, `CS03`, `CS05`, `CS08`, `CS09`, `CS11`) dirender 2D lokal gratis.
@@ -71,7 +71,7 @@ Gunakan **Nano Banana / Gemini Web** (lampirkan `CS01_ATMOSFER.png`, `CS02_ATMOS
 
 ## Instruksi TTS Narasi (Dijalankan di Gemini Browser / API)
 Karena sesi Antigravity ini tidak punya TTS bawaan Gemini, jalankan di sesi Gemini web/API:
-- **Suara:** `Kore` (atau `Leda` bila ingin persis catatan `ep01_produksi_V2` — lihat Daftar Keputusan), Bahasa Indonesia natural, perempuan, pelan, rendah, muram (*somber*), setengah berbisik, 2–2,5 kata/dtk, jeda ~1 dtk di setiap baris kosong naskah.
+- **Suara:** **`Leda`** (model `gemini-2.5-flash-preview-tts`, disamakan dengan `ep01_produksi_V2`), Bahasa Indonesia natural, perempuan, pelan, rendah, hangat-muram (*somber*), setengah berbisik, 2–2,5 kata/dtk, jeda ~1 dtk di setiap baris kosong naskah.
 - **Naskah:** gunakan persis bagian `## Naskah Narasi Lengkap (Siap Baca TTS)` dari `ep02_naskah.md` (LOCKED — jangan ubah kata). Perhatikan ejaan: `Tarakan`, `Indalau` (in-da-lau), `belungis` (be-lu-ngis), `magrib`, `kolong`, dan jeda titik tiga pada *"Tadi ada yang mengajak main... di dalam pohon."*
 - **Output wajib di `kantong-horor/ep02/suara/`:**
   - `ep02_narasi.wav` (WAV 44,1 kHz, mono, bersih tanpa musik/efek)
@@ -100,5 +100,5 @@ Karena sesi Antigravity ini tidak punya TTS bawaan Gemini, jalankan di sesi Gemi
 - Video Cek (`< 10 MB`): [belum dibuat — `ep02_cek.mp4`]
 - Catatan Revisi:
   - **23 Des 2026 (Antigravity):** Naskah `LOCKED` dibaca, status diubah ke `PROSES`, Style Bible + peta 11 CS (4 HERO / 7 ATMOSFER, 40 kredit Flow) + prompt Flow 5 unsur + prompt 5 gambar sisa selesai ditulis. 6 gambar kunci 9:16 (`1080×1920` PNG) berhasil di-generate & dicek konsistensi gayanya. Dua hambatan eksternal dicatat: (1) tidak ada tool TTS Gemini di sesi ini, (2) kuota `generate_image` Nano Banana habis (HTTP 429, reset ±168 jam) setelah menghasilkan gambar ke-7 (termasuk iterasi CS07). **Tidak ada kredit Google Flow yang dipakai.**
-  - **Perbedaan kecil yang perlu keputusan Raihan:** `ep01_produksi_V2` menulis suara `Leda` (alternatif `Kore`), sedangkan prompt ep02 meminta `Kore`.
+  - **23 Des 2026 (Keputusan Raihan):** Suara narator dikunci ke **`Leda`** (`gemini-2.5-flash-preview-tts`, disamakan dengan `ep01_produksi_V2`). Keputusan poin 2–6 menunggu esok hari.
 - Link Tayang: [YouTube / Reels, diisi Claude setelah terbit]
