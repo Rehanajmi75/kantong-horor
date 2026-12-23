@@ -1,13 +1,13 @@
 # Produksi Video — Horor Nusantara Ep 02: Indalau (Kalimantan Utara)
 
 - Sumber Naskah: `ep02_naskah.md` (LOCKED)
-- Narasi (TTS Gemini): `ep02_narasi.wav` (status: **BELUM DIRENDER** — estimasi durasi ~105–110 dtk untuk 174 kata; patokan ep01: 183 kata = 115 dtk)
-- Waktu Kalimat (dari Gemini): `ep02_jeda.txt`, `ep02_narasi.srt` (**BELUM DIRENDER** — menunggu `ep02_narasi.wav`)
-- Suara narator: **Leda** (disamakan dengan `ep01_produksi_V2`, keputusan Raihan 23 Des 2026) — Gemini TTS (`gemini-2.5-flash-preview-tts`, alternatif uji: `Kore`), Bahasa Indonesia natural, perempuan, pelan, rendah, hangat-muram (*somber*), setengah berbisik, tempo 2–2,5 kata/dtk, jeda ~1 dtk antar paragraf.
-- Kendala TTS di sesi ini: Antigravity tidak memiliki tool TTS bawaan / API key Gemini TTS yang terpasang pada sesi ini, sehingga `ep02_narasi.wav`, `ep02_jeda.txt`, dan `ep02_narasi.srt` belum bisa dirender di sini (sesuai instruksi `docs/prompt-gemini.md` poin 1: lanjut ke poin 2–5 lalu laporkan).
+- Narasi (TTS Gemini): `ep02_narasi.wav` (status: **DIKERJAKAN RAIHAN DI GEMINI WEB** — suara **`Kore`**; estimasi durasi ~105–110 dtk untuk 174 kata; patokan ep01: 183 kata = 115 dtk)
+- Waktu Kalimat (dari Gemini): `ep02_jeda.txt`, `ep02_narasi.srt` (**menunggu upload Raihan ke `kantong-horor/ep02/suara/`**)
+- Suara narator: **`Kore`** (keputusan final Raihan 23 Des 2026: dibuat di sesi Gemini web dengan suara `Kore` seperti audio ep01; menggantikan catatan `Leda` pada `ep01_produksi_V2`). Bahasa Indonesia natural, perempuan, pelan, rendah, hangat-muram (*somber*), setengah berbisik, tempo 2–2,5 kata/dtk, jeda ~1 dtk antar paragraf.
+- Aset Ambience & Efek (`ep02_suara.md`): **11/11 WAV CC0 1.0 selesai & terunggah** ke `kantong-horor/ep02/suara/` (sumber & lisensi lengkap dicatat di `ep02_suara.md`).
 - Jumlah CS: **11 Cutscene** (`CS01`–`CS11`, mengikuti alur 10 paragraf; paragraf 5 dipecah menjadi 2 CS — close-up duri diam `CS05` dan momen daun bergoyang tanpa angin `CS06` — agar tensi lebih kuat)
 - Estimasi Kredit Flow: **4 CS HERO × 10 = 40 kredit** (`CS04`, `CS06`, `CS07`, `CS10`). 7 CS lainnya (`CS01`, `CS02`, `CS03`, `CS05`, `CS08`, `CS09`, `CS11`) dirender 2D lokal gratis.
-- Gambar Kunci: **6/11 selesai** (1080×1920 PNG, Nano Banana); **5/11 tertahan kuota HTTP 429** (`generate_image`, reset ±168 jam). Prompt siap pakai untuk 5 gambar sisa tercantum di bawah.
+- Gambar Kunci: **5 final + 1 menunggu regen sudut baru** (`CS04_HERO.png` diminta sudut baru fokus rimbunan pohon belungis); **5 sisa tertahan kuota HTTP 429** (`generate_image`, reset ±29–30 Des 2026 — **tunggu kuota reset, jangan pakai ComfyUI lokal**).
 
 ## Style Bible Singkat
 - **Gaya Visual:** Ilustrasi novel grafis 2D tinta hitam gambar tangan (*hand-drawn ink* + *cross-hatching*) dan cat air bertekstur kertas kasar (*textured cold-press watercolor wash*), seragam satu dunia dengan `ep01` (`CS01_ATMOSFER.jpg`).
@@ -24,7 +24,7 @@
 | 01 | P1 (est. 0,0–14,0 dtk) | ~14 dtk | ATMOSFER (2D Gratis) | `CS01_ATMOSFER.png` / `.mp4` | SELESAI | Establishing jalan kampung Tarakan & rimbunan belungis saat magrib; slow push-in 2D + kabut tipis bergulir. | A1 drone (-24 dB, fade-in 1 dtk) | Di Tarakan, kalau ada anak kecil hilang saat magrib... Mereka juga mencarinya di rimbunan pohon berduri. |
 | 02 | P2 (est. 14,0–27,0 dtk) | ~13 dtk | ATMOSFER (2D Gratis) | `CS02_ATMOSFER.png` / `.mp4` | SELESAI | Sore mendung di halaman rumah panggung, anak 5 tahun main bola kayu; slow pan/zoom pelan + debu/angin tipis. | A2 sore kampung (-24 dB) | Sore itu, di sebuah kampung di Pulau Tarakan, Kalimantan Utara... bermain di halaman rumah panggung. |
 | 03 | P3 (est. 27,0–37,0 dtk) | ~10 dtk | ATMOSFER (2D Gratis) | `CS03_ATMOSFER.png` / `.mp4` | TERTAHAN 429 | Ibu memanggil dari jendela kayu terbuka, halaman bawah kosong hanya tinggal bola kayu; slow push-in + kedip cahaya jendela 2D. | A3 mulai (-22 dB); S1 azan jauh (-26 dB); S2 jendela (-22 dB); S3 halaman kosong (-24 dB) | Azan magrib terdengar. Ibunya memanggil dari jendela. Tidak ada jawaban. Halaman sudah kosong. |
-| 04 | P4 (est. 37,0–48,0 dtk) | ~11 dtk | **HERO (Google Flow — 10 kredit)** | `CS04_HERO.png` / `CS04_HERO_flow.mp4` | SELESAI (opsi regen sudut baru) | Gerak nyata warga berjalan membawa sorot senter menyapu kabut ke arah tepi hutan. *(Catatan: v1 memakai komposisi jalan yang identik dengan CS01 untuk kontinuitas; prompt sudut baru tersedia di bawah bila ingin diganti.)* | A3 lanjut (-22 dB); S4 langkah & panggilan samar (-24 dB) | Warga keluar membawa senter. Nama anak itu dipanggil berulang kali, dari ujung kampung sampai ke tepi hutan. |
+| 04 | P4 (est. 37,0–48,0 dtk) | ~11 dtk | **HERO (Google Flow — 10 kredit)** | `CS04_HERO.png` / `CS04_HERO_flow.mp4` | REGEN (sudut baru saat kuota reset) | Gerak nyata warga berjalan membawa sorot senter menyapu kabut ke arah rimbunan pohon belungis. *(Keputusan Raihan 23 Des: v1 akan diganti sudut baru yang fokus ke rimbunan belungis setelah kuota reset.)* | A3 lanjut (-22 dB); S4 langkah & panggilan samar (-24 dB) | Warga keluar membawa senter. Nama anak itu dipanggil berulang kali, dari ujung kampung sampai ke tepi hutan. |
 | 05 | P5a (est. 48,0–55,0 dtk) | ~7 dtk | ATMOSFER (2D Gratis) | `CS05_ATMOSFER.png` / `.mp4` | TERTAHAN 429 | Close-up duri tajam pohon belungis diam tersorot senter; hening sebelum kejutan gerak, slow zoom-in 2D. | A3 lanjut (-22 dB) | Di tepi hutan, ada rimbunan pohon belungis. Daunnya seperti palem, tapi penuh duri. |
 | 06 | P5b (est. 55,0–62,0 dtk) | ~7 dtk | **HERO (Google Flow — 10 kredit)** | `CS06_HERO.png` / `CS06_HERO_flow.mp4` | TERTAHAN 429 | Kontras horor utama: daun belungis bergoyang sendiri sementara pohon/rumput sekitar diam total tanpa angin. | A4 mulai (A3 turun -30 dB, A1 naik -20 dB); S5 gesekan daun (-20 dB); S6 potong A3 1 dtk | Malam itu daunnya bergoyang. Padahal tidak ada angin. |
 | 07 | P6 (est. 62,0–74,0 dtk) | ~12 dtk | **HERO (Google Flow — 10 kredit, UJI PERTAMA 5A)** | `CS07_HERO.png` / `CS07_HERO_flow.mp4` | SELESAI | KLIMAKS REVEAL INDALAU: bayangan gelap samar tanpa wujud jelas bergeser pelan di sela duri belungis, kabut menyibak dan menutup, sorot senter gemetar. | A4 lanjut (A1 -20 dB, A3 -30 dB) | Warga Tarakan menyebutnya Indalau. Sosok yang konon suka menyembunyikan anak kecil... Tidak ada yang tahu wujudnya. |
@@ -35,12 +35,12 @@
 
 ## Antrean Google Flow & Prompt Image-to-Video 5 Unsur (Khusus CS HERO)
 **Pengaturan wajib semua klip HERO:** `Image-to-Video`, `Output Count = 1`, `Veo 3.1 Lite 720p`, `8 detik`, **suara bawaan klip dimatikan** (atau di-mute saat rakit).
-**TITIK HENTI:** Jalankan **CS07 (UJI PERTAMA — 5A)** saja dulu setelah disetujui Raihan. Jangan jalankan HERO lainnya sebelum hasil CS07 disetujui.
+**TITIK HENTI:** Uji **`CS07_HERO` (5A)** **ditunda sampai 11 gambar lengkap dan dicek Raihan** (keputusan 23 Des 2026). Jangan jalankan HERO apa pun sebelum persetujuan baru.
 
 | Urutan | CS | Status | Input Gambar (`kantong-horor/ep02/gambar/`) | Output Wajib (`kantong-horor/ep02/klip/`) | Kredit Est. |
 |---|---|---|---|---|---|
-| 1 (UJI 5A) | CS07 | MENUNGGU PERSETUJUAN | [`CS07_HERO.png`](https://drive.google.com/file/d/1udKKQ1Pi9_SyUfImg3ZEFq-NamCBpIxm/view) | `CS07_HERO_flow.mp4` | 10 |
-| 2 (5B) | CS04 | MENUNGGU 5A | [`CS04_HERO.png`](https://drive.google.com/file/d/1DxQ5oCdDHCaO0OoqGZxiPu2SOwFDjUhM/view) | `CS04_HERO_flow.mp4` | 10 |
+| 1 (UJI 5A) | CS07 | MENUNGGU 11 GAMBAR + CEK RAIHAN | [`CS07_HERO.png`](https://drive.google.com/file/d/1udKKQ1Pi9_SyUfImg3ZEFq-NamCBpIxm/view) | `CS07_HERO_flow.mp4` | 10 |
+| 2 (5B) | CS04 | MENUNGGU REGEN + 5A | [`CS04_HERO.png`](https://drive.google.com/file/d/1DxQ5oCdDHCaO0OoqGZxiPu2SOwFDjUhM/view) *(v1 lama, akan diganti)* | `CS04_HERO_flow.mp4` | 10 |
 | 3 (5B) | CS06 | MENUNGGU 5A + GAMBAR | `CS06_HERO.png` (belum ada — 429) | `CS06_HERO_flow.mp4` | 10 |
 | 4 (5B) | CS10 | MENUNGGU 5A + GAMBAR | `CS10_HERO.png` (belum ada — 429) | `CS10_HERO_flow.mp4` | 10 |
 
@@ -66,12 +66,11 @@ Gunakan **Nano Banana / Gemini Web** (lampirkan `CS01_ATMOSFER.png`, `CS02_ATMOS
   `Match the exact hand-drawn black ink and textured cold-press watercolor style, boy, house, and belungis cluster from CS02_ATMOSFER and CS01_ATMOSFER. Vertical 9:16 full-bleed, no borders, no text, no watermark, no blood, no gore, no ghost/monster face. Overcast cold blue-grey foggy dawn (subuh). Rear three-quarter over-the-shoulder shot from the wooden veranda edge: in the middle-left foreground, the same 5-year-old Indonesian boy (short black hair, grey t-shirt wrapped loosely with a muted woven sarong around his shoulders) stands calm pointing straight ahead across the misty yard toward the distant dark dense cluster of thorny belungis palms looming in the center-right fog. Keep the lower third dark shadowed veranda/ground negative space for subtitles.`
 - **`CS11_ATMOSFER.png` (Wide penutup kampung Tarakan pagi berkabut):**
   `Match the exact hand-drawn black ink and textured cold-press watercolor style, wooden stilt house, and belungis thicket from CS01_ATMOSFER and CS02_ATMOSFER. Vertical 9:16 full-bleed, no borders, no text, no watermark, no blood, no gore. Overcast cool slate-grey misty morning (pagi mendung setelah subuh). Wide somber pull-back shot echoing CS01: on the left sits the quiet weathered wooden Tarakan stilt house with dark unlit windows (no people). The empty muddy village path winds into fog between puddles. On the right looming tall into pale grey clouds stands the dense dark thicket of thorny belungis palms half-swallowed in cold morning fog. Dark calm muddy path negative space across the lower third for closing CTA subtitle.`
-- *(Opsional)* **`CS04_HERO.png` (Alternatif sudut baru bila ingin beda dari CS01):**
+- **Wajib Regen — `CS04_HERO.png` (sudut baru fokus rimbunan pohon belungis, keputusan Raihan 23 Des 2026):**
   `Match the exact hand-drawn black ink and textured cold-press watercolor style from CS01_ATMOSFER and CS07_HERO. Vertical 9:16 full-bleed, no borders, no text, no watermark, no blood, no gore. Deep indigo night. Tighter rear medium-wide shot behind 4–5 silhouetted Indonesian villagers walking along a narrow muddy path straight toward a looming dense wall of thorny belungis trees ahead (no large houses in frame). Multiple pale amber flashlight beams sweep sideways and forward through thick cold swirling mist. Dark shadowed muddy foreground in the lower third for subtitles.`
 
-## Instruksi TTS Narasi (Dijalankan di Gemini Browser / API)
-Karena sesi Antigravity ini tidak punya TTS bawaan Gemini, jalankan di sesi Gemini web/API:
-- **Suara:** **`Leda`** (model `gemini-2.5-flash-preview-tts`, disamakan dengan `ep01_produksi_V2`), Bahasa Indonesia natural, perempuan, pelan, rendah, hangat-muram (*somber*), setengah berbisik, 2–2,5 kata/dtk, jeda ~1 dtk di setiap baris kosong naskah.
+## Instruksi TTS Narasi (Dikerjakan Raihan di Gemini Web)
+- **Suara:** **`Kore`** (keputusan final Raihan 23 Des 2026 — sama seperti audio ep01), Bahasa Indonesia natural, perempuan, pelan, rendah, hangat-muram (*somber*), setengah berbisik, 2–2,5 kata/dtk, jeda ~1 dtk di setiap baris kosong naskah.
 - **Naskah:** gunakan persis bagian `## Naskah Narasi Lengkap (Siap Baca TTS)` dari `ep02_naskah.md` (LOCKED — jangan ubah kata). Perhatikan ejaan: `Tarakan`, `Indalau` (in-da-lau), `belungis` (be-lu-ngis), `magrib`, `kolong`, dan jeda titik tiga pada *"Tadi ada yang mengajak main... di dalam pohon."*
 - **Output wajib di `kantong-horor/ep02/suara/`:**
   - `ep02_narasi.wav` (WAV 44,1 kHz, mono, bersih tanpa musik/efek)
@@ -100,5 +99,10 @@ Karena sesi Antigravity ini tidak punya TTS bawaan Gemini, jalankan di sesi Gemi
 - Video Cek (`< 10 MB`): [belum dibuat — `ep02_cek.mp4`]
 - Catatan Revisi:
   - **23 Des 2026 (Antigravity):** Naskah `LOCKED` dibaca, status diubah ke `PROSES`, Style Bible + peta 11 CS (4 HERO / 7 ATMOSFER, 40 kredit Flow) + prompt Flow 5 unsur + prompt 5 gambar sisa selesai ditulis. 6 gambar kunci 9:16 (`1080×1920` PNG) berhasil di-generate & dicek konsistensi gayanya. Dua hambatan eksternal dicatat: (1) tidak ada tool TTS Gemini di sesi ini, (2) kuota `generate_image` Nano Banana habis (HTTP 429, reset ±168 jam) setelah menghasilkan gambar ke-7 (termasuk iterasi CS07). **Tidak ada kredit Google Flow yang dipakai.**
-  - **23 Des 2026 (Keputusan Raihan):** Suara narator dikunci ke **`Leda`** (`gemini-2.5-flash-preview-tts`, disamakan dengan `ep01_produksi_V2`). Keputusan poin 2–6 menunggu esok hari.
+  - **23 Des 2026 (Keputusan Lengkap Raihan — 11:14 WIB):**
+    1. Tunggu kuota Nano Banana reset (±29–30 Des 2026) lalu generate 5 gambar sisa (`CS03`, `CS05`, `CS06`, `CS10`, `CS11`) dengan model & gaya yang sama; **jangan pakai ComfyUI lokal**.
+    2. `CS04_HERO.png`: generate ulang dengan sudut baru yang fokus ke rimbunan pohon belungis saat kuota reset (ganti v1).
+    3. Uji Flow `CS07_HERO`: tahan sampai **11 gambar lengkap** dan dicek Raihan dulu.
+    4. Ambience & efek: **11/11 WAV CC0 1.0 selesai** diunggah ke `kantong-horor/ep02/suara/`, sumber & lisensi lengkap tercatat di `ep02_suara.md`.
+    5. Narasi `ep02`: dikerjakan Raihan lewat Gemini web dengan suara **`Kore`** (menggantikan catatan `Leda` dari `ep01_produksi_V2`).
 - Link Tayang: [YouTube / Reels, diisi Claude setelah terbit]
