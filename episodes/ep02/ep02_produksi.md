@@ -1,13 +1,13 @@
 # Produksi Video — Horor Nusantara Ep 02: Indalau (Kalimantan Utara)
 
 - Sumber Naskah: `ep02_naskah.md` (LOCKED)
-- Narasi (TTS Gemini): `ep02_narasi.wav` (status: **DIKERJAKAN RAIHAN DI GEMINI WEB** — suara **`Kore`**; estimasi durasi ~105–110 dtk untuk 174 kata; patokan ep01: 183 kata = 115 dtk)
-- Waktu Kalimat (dari Gemini): `ep02_jeda.txt`, `ep02_narasi.srt` (**menunggu upload Raihan ke `kantong-horor/ep02/suara/`**)
+- Narasi (TTS Gemini): `ep02_narasi.wav` (status: **SELESAI, dibuat Raihan di Gemini web** — suara **`Kore`**; estimasi durasi ~105–110 dtk untuk 174 kata; patokan ep01: 183 kata = 115 dtk)
+- Waktu Kalimat: `ep02_jeda.txt`, `ep02_narasi.srt` (**selesai, dibuat Claude dari audio narasi**)
 - Suara narator: **`Kore`** (keputusan final Raihan 23 Des 2026: dibuat di sesi Gemini web dengan suara `Kore` seperti audio ep01; menggantikan catatan `Leda` pada `ep01_produksi_V2`). Bahasa Indonesia natural, perempuan, pelan, rendah, hangat-muram (*somber*), setengah berbisik, tempo 2–2,5 kata/dtk, jeda ~1 dtk antar paragraf.
 - Aset Ambience & Efek (`ep02_suara.md`): **11/11 WAV CC0 1.0 selesai & terunggah** ke `kantong-horor/ep02/suara/` (sumber & lisensi lengkap dicatat di `ep02_suara.md`).
 - Jumlah CS: **11 Cutscene** (`CS01`–`CS11`, mengikuti alur 10 paragraf; paragraf 5 dipecah menjadi 2 CS — close-up duri diam `CS05` dan momen daun bergoyang tanpa angin `CS06` — agar tensi lebih kuat)
 - Estimasi Kredit Flow: **4 CS HERO × 10 = 40 kredit** (`CS04`, `CS06`, `CS07`, `CS10`). 7 CS lainnya (`CS01`, `CS02`, `CS03`, `CS05`, `CS08`, `CS09`, `CS11`) dirender 2D lokal gratis.
-- Gambar Kunci: **5 final + 1 menunggu regen sudut baru** (`CS04_HERO.png` diminta sudut baru fokus rimbunan pohon belungis); **5 sisa tertahan kuota HTTP 429** (`generate_image`, reset ±29–30 Des 2026 — **tunggu kuota reset, jangan pakai ComfyUI lokal**).
+- Gambar Kunci: **11 terpakai (6 AG, 5 rakitan Claude)**, `CS04` boleh diganti sudut baru (`CS04_HERO.png` diminta sudut baru fokus rimbunan pohon belungis); **5 sisa tertahan kuota HTTP 429** (`generate_image`, reset ±29–30 Des 2026 — **tunggu kuota reset, jangan pakai ComfyUI lokal**).
 
 ## Style Bible Singkat
 - **Gaya Visual:** Ilustrasi novel grafis 2D tinta hitam gambar tangan (*hand-drawn ink* + *cross-hatching*) dan cat air bertekstur kertas kasar (*textured cold-press watercolor wash*), seragam satu dunia dengan `ep01` (`CS01_ATMOSFER.jpg`).
@@ -17,21 +17,21 @@
 - **Batasan Ketat:** Tanpa teks, tanpa watermark, tanpa darah, tanpa gore, anak selamat & tanpa goresan. **Wujud Indalau tidak jelas** — dilarang menampilkan wajah/mata/sosok monster jelas; hanya daun bergoyang sendiri atau bayangan gelap samar di sela duri.
 
 ## Peta & Penilaian Cutscene
-*Catatan: rentang detik di bawah adalah **estimasi awal** dari rasio kata ep01 (174 kata ≈ 108 dtk). Wajib dikunci ulang dari `ep02_jeda.txt` setelah narasi final `ep02_narasi.wav` selesai.*
+*Catatan: rentang detik di bawah sudah dikunci dari `ep02_narasi.wav` (23 Des 2026).*
 
 | CS | Paragraf & Est. Rentang | Est. Durasi | Kategori | File Gambar / Klip | Status Gambar | Alasan & Fokus Gerakan | Patokan `ep02_suara.md` | Subtitle (≥160 px) |
 |---|---|---|---|---|---|---|---|---|
-| 01 | P1 (est. 0,0–14,0 dtk) | ~14 dtk | ATMOSFER (2D Gratis) | `CS01_ATMOSFER.png` / `.mp4` | SELESAI | Establishing jalan kampung Tarakan & rimbunan belungis saat magrib; slow push-in 2D + kabut tipis bergulir. | A1 drone (-24 dB, fade-in 1 dtk) | Di Tarakan, kalau ada anak kecil hilang saat magrib... Mereka juga mencarinya di rimbunan pohon berduri. |
-| 02 | P2 (est. 14,0–27,0 dtk) | ~13 dtk | ATMOSFER (2D Gratis) | `CS02_ATMOSFER.png` / `.mp4` | SELESAI | Sore mendung di halaman rumah panggung, anak 5 tahun main bola kayu; slow pan/zoom pelan + debu/angin tipis. | A2 sore kampung (-24 dB) | Sore itu, di sebuah kampung di Pulau Tarakan, Kalimantan Utara... bermain di halaman rumah panggung. |
-| 03 | P3 (est. 27,0–37,0 dtk) | ~10 dtk | ATMOSFER (2D Gratis) | `CS03_ATMOSFER.png` / `.mp4` | TERTAHAN 429 | Ibu memanggil dari jendela kayu terbuka, halaman bawah kosong hanya tinggal bola kayu; slow push-in + kedip cahaya jendela 2D. | A3 mulai (-22 dB); S1 azan jauh (-26 dB); S2 jendela (-22 dB); S3 halaman kosong (-24 dB) | Azan magrib terdengar. Ibunya memanggil dari jendela. Tidak ada jawaban. Halaman sudah kosong. |
-| 04 | P4 (est. 37,0–48,0 dtk) | ~11 dtk | **HERO (Google Flow — 10 kredit)** | `CS04_HERO.png` / `CS04_HERO_flow.mp4` | REGEN (sudut baru saat kuota reset) | Gerak nyata warga berjalan membawa sorot senter menyapu kabut ke arah rimbunan pohon belungis. *(Keputusan Raihan 23 Des: v1 akan diganti sudut baru yang fokus ke rimbunan belungis setelah kuota reset.)* | A3 lanjut (-22 dB); S4 langkah & panggilan samar (-24 dB) | Warga keluar membawa senter. Nama anak itu dipanggil berulang kali, dari ujung kampung sampai ke tepi hutan. |
-| 05 | P5a (est. 48,0–55,0 dtk) | ~7 dtk | ATMOSFER (2D Gratis) | `CS05_ATMOSFER.png` / `.mp4` | TERTAHAN 429 | Close-up duri tajam pohon belungis diam tersorot senter; hening sebelum kejutan gerak, slow zoom-in 2D. | A3 lanjut (-22 dB) | Di tepi hutan, ada rimbunan pohon belungis. Daunnya seperti palem, tapi penuh duri. |
-| 06 | P5b (est. 55,0–62,0 dtk) | ~7 dtk | **HERO (Google Flow — 10 kredit)** | `CS06_HERO.png` / `CS06_HERO_flow.mp4` | TERTAHAN 429 | Kontras horor utama: daun belungis bergoyang sendiri sementara pohon/rumput sekitar diam total tanpa angin. | A4 mulai (A3 turun -30 dB, A1 naik -20 dB); S5 gesekan daun (-20 dB); S6 potong A3 1 dtk | Malam itu daunnya bergoyang. Padahal tidak ada angin. |
-| 07 | P6 (est. 62,0–74,0 dtk) | ~12 dtk | **HERO (Google Flow — 10 kredit, UJI PERTAMA 5A)** | `CS07_HERO.png` / `CS07_HERO_flow.mp4` | SELESAI | KLIMAKS REVEAL INDALAU: bayangan gelap samar tanpa wujud jelas bergeser pelan di sela duri belungis, kabut menyibak dan menutup, sorot senter gemetar. | A4 lanjut (A1 -20 dB, A3 -30 dB) | Warga Tarakan menyebutnya Indalau. Sosok yang konon suka menyembunyikan anak kecil... Tidak ada yang tahu wujudnya. |
-| 08 | P7 (est. 74,0–84,0 dtk) | ~10 dtk | ATMOSFER (2D Gratis) | `CS08_ATMOSFER.png` / `.mp4` | SELESAI | Subuh dingin, anak ditemukan tertidur pulas tanpa luka di kolong rumah panggung; slow push-in + kabut subuh halus. | A5 subuh (-24 dB); S7 napas anak tidur (-24 dB) | Menjelang subuh, anak itu ditemukan. Tertidur pulas di kolong rumahnya sendiri... |
-| 09 | P8 (est. 84,0–93,0 dtk) | ~9 dtk | ATMOSFER (2D Gratis) | `CS09_ATMOSFER.png` / `.mp4` | SELESAI | Close-up wajah & bahu anak bersih tanpa goresan, dengan sehelai daun belungis berduri terselip di rambut; slow zoom-in tenang. | A5 subuh (-24 dB) | Tubuhnya tidak tergores sedikit pun. Tapi di rambutnya terselip sehelai daun belungis yang berduri. |
-| 10 | P9 (est. 93,0–101,0 dtk) | ~8 dtk | **HERO (Google Flow — 10 kredit)** | `CS10_HERO.png` / `CS10_HERO_flow.mp4` | TERTAHAN 429 | Penutup merinding: anak tenang menunjuk ke rumpun belungis berkabut di kejauhan; daun di kejauhan kembali bergoyang pelan sendiri. | A6 (A1 -26 dB); S8 tawa kecil samar di jeda `...` (-24 dB) | Saat ditanya, ia hanya menjawab pelan. Tadi ada yang mengajak main... di dalam pohon. |
-| 11 | P10 (est. 101,0–109,0 dtk) | ~8 dtk | ATMOSFER (2D Gratis) | `CS11_ATMOSFER.png` / `.mp4` | TERTAHAN 429 | Wide penutup kampung Tarakan pagi berkabut & rumpun belungis gelap di kanan; slow pull-out 2D + fade-out hitam 2 dtk. | A6 (A1 -26 dB, fade-out 2 dtk) | Di kampungmu, anak-anak juga dilarang main saat magrib? Tulis di komentar. Provinsi mana berikutnya? |
+| 01 | P1 (0,0–15,4 dtk) | 15,4 dtk | ATMOSFER (2D Gratis) | `CS01_ATMOSFER.png` / `.mp4` | SELESAI | Establishing jalan kampung Tarakan & rimbunan belungis saat magrib; slow push-in 2D + kabut tipis bergulir. | A1 drone (-24 dB, fade-in 1 dtk) | Di Tarakan, kalau ada anak kecil hilang saat magrib... Mereka juga mencarinya di rimbunan pohon berduri. |
+| 02 | P2 (15,4–28,6 dtk) | 13,2 dtk | ATMOSFER (2D Gratis) | `CS02_ATMOSFER.png` / `.mp4` | SELESAI | Sore mendung di halaman rumah panggung, anak 5 tahun main bola kayu; slow pan/zoom pelan + debu/angin tipis. | A2 sore kampung (-24 dB) | Sore itu, di sebuah kampung di Pulau Tarakan, Kalimantan Utara... bermain di halaman rumah panggung. |
+| 03 | P3 (28,6–39,3 dtk) | 10,7 dtk | ATMOSFER (2D Gratis) | `CS03_ATMOSFER.png` / `.mp4` | SELESAI (rakitan Claude) | Ibu memanggil dari jendela kayu terbuka, halaman bawah kosong hanya tinggal bola kayu; slow push-in + kedip cahaya jendela 2D. | A3 mulai (-22 dB); S1 azan jauh (-26 dB); S2 jendela (-22 dB); S3 halaman kosong (-24 dB) | Azan magrib terdengar. Ibunya memanggil dari jendela. Tidak ada jawaban. Halaman sudah kosong. |
+| 04 | P4 (39,3–49,9 dtk) | 10,6 dtk | **HERO (Google Flow — 10 kredit)** | `CS04_HERO.png` / `CS04_HERO_flow.mp4` | REGEN (sudut baru saat kuota reset) | Gerak nyata warga berjalan membawa sorot senter menyapu kabut ke arah rimbunan pohon belungis. *(Keputusan Raihan 23 Des: v1 akan diganti sudut baru yang fokus ke rimbunan belungis setelah kuota reset.)* | A3 lanjut (-22 dB); S4 langkah & panggilan samar (-24 dB) | Warga keluar membawa senter. Nama anak itu dipanggil berulang kali, dari ujung kampung sampai ke tepi hutan. |
+| 05 | P5a (49,9–58,6 dtk) | 8,7 dtk | ATMOSFER (2D Gratis) | `CS05_ATMOSFER.png` / `.mp4` | SELESAI (rakitan Claude) | Close-up duri tajam pohon belungis diam tersorot senter; hening sebelum kejutan gerak, slow zoom-in 2D. | A3 lanjut (-22 dB) | Di tepi hutan, ada rimbunan pohon belungis. Daunnya seperti palem, tapi penuh duri. |
+| 06 | P5b (58,6–64,3 dtk) | 5,7 dtk | **HERO (Google Flow — 10 kredit)** | `CS06_HERO.png` / `CS06_HERO_flow.mp4` | SELESAI (rakitan Claude) | Kontras horor utama: daun belungis bergoyang sendiri sementara pohon/rumput sekitar diam total tanpa angin. | A4 mulai (A3 turun -30 dB, A1 naik -20 dB); S5 gesekan daun (-20 dB); S6 potong A3 1 dtk | Malam itu daunnya bergoyang. Padahal tidak ada angin. |
+| 07 | P6 (64,3–76,7 dtk) | 12,4 dtk | **HERO (Google Flow — 10 kredit, UJI PERTAMA 5A)** | `CS07_HERO.png` / `CS07_HERO_flow.mp4` | SELESAI | KLIMAKS REVEAL INDALAU: bayangan gelap samar tanpa wujud jelas bergeser pelan di sela duri belungis, kabut menyibak dan menutup, sorot senter gemetar. | A4 lanjut (A1 -20 dB, A3 -30 dB) | Warga Tarakan menyebutnya Indalau. Sosok yang konon suka menyembunyikan anak kecil... Tidak ada yang tahu wujudnya. |
+| 08 | P7 (76,7–87,8 dtk) | 11,1 dtk | ATMOSFER (2D Gratis) | `CS08_ATMOSFER.png` / `.mp4` | SELESAI | Subuh dingin, anak ditemukan tertidur pulas tanpa luka di kolong rumah panggung; slow push-in + kabut subuh halus. | A5 subuh (-24 dB); S7 napas anak tidur (-24 dB) | Menjelang subuh, anak itu ditemukan. Tertidur pulas di kolong rumahnya sendiri... |
+| 09 | P8 (87,8–96,0 dtk) | 8,2 dtk | ATMOSFER (2D Gratis) | `CS09_ATMOSFER.png` / `.mp4` | SELESAI | Close-up wajah & bahu anak bersih tanpa goresan, dengan sehelai daun belungis berduri terselip di rambut; slow zoom-in tenang. | A5 subuh (-24 dB) | Tubuhnya tidak tergores sedikit pun. Tapi di rambutnya terselip sehelai daun belungis yang berduri. |
+| 10 | P9 (96,0–104,1 dtk) | 8,1 dtk | **HERO (Google Flow — 10 kredit)** | `CS10_HERO.png` / `CS10_HERO_flow.mp4` | SELESAI (rakitan Claude) | Penutup merinding: anak tenang menunjuk ke rumpun belungis berkabut di kejauhan; daun di kejauhan kembali bergoyang pelan sendiri. | A6 (A1 -26 dB); S8 tawa kecil samar di jeda `...` (-24 dB) | Saat ditanya, ia hanya menjawab pelan. Tadi ada yang mengajak main... di dalam pohon. |
+| 11 | P10 (104,1–113,3 dtk) | 9,2 dtk | ATMOSFER (2D Gratis) | `CS11_ATMOSFER.png` / `.mp4` | SELESAI (rakitan Claude) | Wide penutup kampung Tarakan pagi berkabut & rumpun belungis gelap di kanan; slow pull-out 2D + fade-out hitam 2 dtk. | A6 (A1 -26 dB, fade-out 2 dtk) | Di kampungmu, anak-anak juga dilarang main saat magrib? Tulis di komentar. Provinsi mana berikutnya? |
 
 ## Antrean Google Flow & Prompt Image-to-Video 5 Unsur (Khusus CS HERO)
 **Pengaturan wajib semua klip HERO:** `Image-to-Video`, `Output Count = 1`, `Veo 3.1 Lite 720p`, `8 detik`, **suara bawaan klip dimatikan** (atau di-mute saat rakit).
@@ -83,20 +83,20 @@ Gunakan **Nano Banana / Gemini Web** (lampirkan `CS01_ATMOSFER.png`, `CS02_ATMOS
 
 ## Serah Terima
 <!-- Bagian tambahan dari docs/alur-serah-terima.md, bukan bagian template Modul B -->
-- Status: **PROSES**  <!-- BELUM / SIAP DIPRODUKSI / PROSES / VIDEO SIAP / DICEK / TERBIT -->
+- Status: **VIDEO SIAP**  <!-- BELUM / SIAP DIPRODUKSI / PROSES / VIDEO SIAP / DICEK / TERBIT -->
 - Folder Drive: `kantong-horor/ep02/` (`https://drive.google.com/drive/folders/1oF4qeYzcKaQkEXmAeTJ9hPntxX8wsDdj`)
-- Narasi: [belum dibuat — menunggu render TTS `ep02_narasi.wav`]
-- Waktu Kalimat: [belum dibuat — menunggu `ep02_jeda.txt` dan `ep02_narasi.srt`]
-- Gambar Kunci (`kantong-horor/ep02/gambar/` — [`1q3GY0uqtHCGVn8OgRrdmWJPdKBTWs3Yl`](https://drive.google.com/drive/folders/1q3GY0uqtHCGVn8OgRrdmWJPdKBTWs3Yl)): **6/11 terunggah** (1080×1920 PNG):
+- Narasi: `ep02_narasi.wav` (Kore, 110,63 dtk, dibuat Raihan di Gemini web 23 Des 2026)
+- Waktu Kalimat: `ep02_jeda.txt` dan `ep02_narasi.srt` (detik video; narasi mulai di 0,5 dtk)
+- Gambar Kunci (`kantong-horor/ep02/gambar/` — [`1q3GY0uqtHCGVn8OgRrdmWJPdKBTWs3Yl`](https://drive.google.com/drive/folders/1q3GY0uqtHCGVn8OgRrdmWJPdKBTWs3Yl)): **11/11 terunggah** (1080×1920 PNG):
   - `CS01_ATMOSFER.png`: https://drive.google.com/file/d/10fXmxlzfZQ8a5KZ_JjasfrwE-doKm8h3/view
   - `CS02_ATMOSFER.png`: https://drive.google.com/file/d/1mft1CdLXwMMYfAavT-BvUaf413dv2g4j/view
   - `CS04_HERO.png`: https://drive.google.com/file/d/1DxQ5oCdDHCaO0OoqGZxiPu2SOwFDjUhM/view
   - `CS07_HERO.png`: https://drive.google.com/file/d/1udKKQ1Pi9_SyUfImg3ZEFq-NamCBpIxm/view
   - `CS08_ATMOSFER.png`: https://drive.google.com/file/d/1rQzsAgyNPdbwrnKgCI-eL2dI4Sc-Ci46/view
   - `CS09_ATMOSFER.png`: https://drive.google.com/file/d/1OyQSJAZmhc8tJzCwTTixpKuV4v_-8_Bo/view
-  - **5/11 belum dibuat (kuota Nano Banana HTTP 429):** `CS03_ATMOSFER.png`, `CS05_ATMOSFER.png`, `CS06_HERO.png`, `CS10_HERO.png`, `CS11_ATMOSFER.png` (prompt siap pakai ada di atas)
-- Video Final: [belum dibuat — menunggu persetujuan TITIK HENTI 5A]
-- Video Cek (`< 10 MB`): [belum dibuat — `ep02_cek.mp4`]
+  - `CS03_ATMOSFER.png`, `CS05_ATMOSFER.png`, `CS06_HERO.png`, `CS10_HERO.png`, `CS11_ATMOSFER.png`: dirakit Claude dari potongan gambar AG karena kuota gambar habis. `CS10` beda dari peta: anak bermain bola di depan belungis, bukan menunjuk.
+- Video Final: `ep02_final.mp4` (113,3 dtk, 1080×1920, 24 fps, -15,6 LUFS, 47,3 MB). Ada di folder berkas channel; terlalu besar untuk diunggah Claude ke Drive.
+- Video Cek (`< 10 MB`): `ep02_cek.mp4` di `kantong-horor/ep02/` (720×1280, 7,3 MB)
 - Catatan Revisi:
   - **23 Des 2026 (Antigravity):** Naskah `LOCKED` dibaca, status diubah ke `PROSES`, Style Bible + peta 11 CS (4 HERO / 7 ATMOSFER, 40 kredit Flow) + prompt Flow 5 unsur + prompt 5 gambar sisa selesai ditulis. 6 gambar kunci 9:16 (`1080×1920` PNG) berhasil di-generate & dicek konsistensi gayanya. Dua hambatan eksternal dicatat: (1) tidak ada tool TTS Gemini di sesi ini, (2) kuota `generate_image` Nano Banana habis (HTTP 429, reset ±168 jam) setelah menghasilkan gambar ke-7 (termasuk iterasi CS07). **Tidak ada kredit Google Flow yang dipakai.**
   - **23 Des 2026 (Keputusan Lengkap Raihan — 11:14 WIB):**
@@ -105,4 +105,5 @@ Gunakan **Nano Banana / Gemini Web** (lampirkan `CS01_ATMOSFER.png`, `CS02_ATMOS
     3. Uji Flow `CS07_HERO`: tahan sampai **11 gambar lengkap** dan dicek Raihan dulu.
     4. Ambience & efek: **11/11 WAV CC0 1.0 selesai** diunggah ke `kantong-horor/ep02/suara/`, sumber & lisensi lengkap tercatat di `ep02_suara.md`.
     5. Narasi `ep02`: dikerjakan Raihan lewat Gemini web dengan suara **`Kore`** (menggantikan catatan `Leda` dari `ep01_produksi_V2`).
+  - **23 Des 2026 (Claude, atas permintaan Raihan):** video penuh dirakit tanpa kredit Flow; semua CS memakai gerak 2D. `CS04` masih memakai gambar v1. Skrip: `scripts/render-2d/ep02-penuh/`.
 - Link Tayang: [YouTube / Reels, diisi Claude setelah terbit]
