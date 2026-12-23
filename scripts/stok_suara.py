@@ -13,7 +13,7 @@ Audio tidak di-commit. Hasil dititipkan sebagai blob git lepas (tanpa branch dan
 tanpa commit) supaya bisa diambil lewat API GitHub, lalu dicampur dan disimpan
 di Drive. Kunci API dibaca dari env dan tidak pernah dicetak.
 """
-import base64, io, json, os, sys, urllib.error, urllib.request, zipfile
+import base64, io, json, os, subprocess, sys, urllib.error, urllib.request, zipfile
 
 API = "https://api.elevenlabs.io/v1"
 REPO = os.environ["GITHUB_REPOSITORY"]
@@ -99,9 +99,10 @@ def cek(xi):
 def ambil():
     kode, b, _ = gh(f"/actions/runs/{os.environ['RUN_LAMA']}/artifacts")
     aid = json.loads(b)["artifacts"][0]["id"]
-    kode, b, _ = gh(f"/actions/artifacts/{aid}/zip")
-    if kode != 200:
-        sys.exit(f"Artifact ditolak ({kode}): {b!r}")
+    # curl: token GitHub tidak ikut terkirim saat dialihkan ke host penyimpanan
+    b = subprocess.run(["curl", "-sfL", "-H", "Authorization: Bearer " + os.environ["GITHUB_TOKEN"],
+                        f"https://api.github.com/repos/{REPO}/actions/artifacts/{aid}/zip"],
+                       stdout=subprocess.PIPE, check=True).stdout
     z = zipfile.ZipFile(io.BytesIO(b))
     return {"file": {n: titip(z.read(n)) for n in z.namelist() if n.endswith(".mp3")}}
 
