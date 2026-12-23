@@ -4,10 +4,10 @@
 - Narasi (TTS Gemini): `ep02_narasi.wav` (status: **SELESAI, dibuat Raihan di Gemini web** — suara **`Kore`**; estimasi durasi ~105–110 dtk untuk 174 kata; patokan ep01: 183 kata = 115 dtk)
 - Waktu Kalimat: `ep02_jeda.txt`, `ep02_narasi.srt` (**selesai, dibuat Claude dari audio narasi**)
 - Suara narator: **`Kore`** (keputusan final Raihan 23 Des 2026: dibuat di sesi Gemini web dengan suara `Kore` seperti audio ep01; menggantikan catatan `Leda` pada `ep01_produksi_V2`). Bahasa Indonesia natural, perempuan, pelan, rendah, hangat-muram (*somber*), setengah berbisik, tempo 2–2,5 kata/dtk, jeda ~1 dtk antar paragraf.
-- Aset Ambience & Efek (`ep02_suara.md`): **11/11 WAV CC0 1.0 selesai & terunggah** ke `kantong-horor/ep02/suara/` (sumber & lisensi lengkap dicatat di `ep02_suara.md`).
+- Aset Ambience & Efek (`ep02_suara.md`): **11/11 WAV selesai & terunggah** ke `kantong-horor/ep02/suara/`: 9 CC0 1.0, `A2` dan `S8` dari ElevenLabs (sumber & lisensi lengkap dicatat di `ep02_suara.md`).
 - Jumlah CS: **11 Cutscene** (`CS01`–`CS11`, mengikuti alur 10 paragraf; paragraf 5 dipecah menjadi 2 CS — close-up duri diam `CS05` dan momen daun bergoyang tanpa angin `CS06` — agar tensi lebih kuat)
 - Estimasi Kredit Flow: **4 CS HERO × 10 = 40 kredit** (`CS04`, `CS06`, `CS07`, `CS10`). 7 CS lainnya (`CS01`, `CS02`, `CS03`, `CS05`, `CS08`, `CS09`, `CS11`) dirender 2D lokal gratis.
-- Gambar Kunci: **11 terpakai (6 AG, 5 rakitan Claude)**, `CS04` boleh diganti sudut baru (`CS04_HERO.png` diminta sudut baru fokus rimbunan pohon belungis); **5 sisa tertahan kuota HTTP 429** (`generate_image`, reset ±29–30 Des 2026 — **tunggu kuota reset, jangan pakai ComfyUI lokal**).
+- Gambar Kunci: **11 terpakai (6 AG, 5 rakitan Claude dari potongan gambar AG)**. `CS04_HERO.png` masih v1; sudut baru yang fokus ke belungis bisa dibuat saat kuota gambar reset (±29–30 Des 2026).
 
 ## Style Bible Singkat
 - **Gaya Visual:** Ilustrasi novel grafis 2D tinta hitam gambar tangan (*hand-drawn ink* + *cross-hatching*) dan cat air bertekstur kertas kasar (*textured cold-press watercolor wash*), seragam satu dunia dengan `ep01` (`CS01_ATMOSFER.jpg`).
