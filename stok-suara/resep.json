@@ -1,0 +1,82 @@
+{
+ "maks_kredit": 1000,
+ "sudah_terpakai": 0.0,
+ "kredit_efek_per_detik": 40.0,
+ "model_suara": "eleven_v3",
+ "tahap_aktif": 1,
+ "item": [
+  {
+   "tahap": 1,
+   "nama": "mentah_anak-main-kampung_a",
+   "jenis": "efek",
+   "durasi": 20,
+   "pengaruh": 0.5,
+   "teks": "Late afternoon in a small Indonesian village yard, several young children playing far away: distant laughter and happy squeals, small running feet on dirt, a ball bouncing, a few chickens, light breeze in palm leaves. Steady natural outdoor ambience. Children's voices are distant and indistinct, no intelligible words, no adults, no music, no vehicles."
+  },
+  {
+   "tahap": 1,
+   "nama": "celetuk_anak_cahaya",
+   "jenis": "suara",
+   "suara": "iWydkXKoiVtvdn4vLKp9",
+   "teks": "[shouting] Eh, sini dulu! [excited] Satu, dua, tiga, lari! [laughing] Kena!"
+  },
+  {
+   "tahap": 2,
+   "nama": "mentah_anak-main-kampung_b",
+   "jenis": "efek",
+   "durasi": 15,
+   "pengaruh": 0.5,
+   "teks": "Quiet rural Southeast Asian village before dusk, a handful of small children playing chase in the distance: giggles, short excited squeals, bare feet running, a bicycle bell once, evening birds and early crickets, soft wind. Steady natural outdoor ambience. Voices far and indistinct, no intelligible words, no adults, no music."
+  },
+  {
+   "tahap": 2,
+   "nama": "mentah_pasar-tradisional",
+   "jenis": "efek",
+   "durasi": 20,
+   "pengaruh": 0.5,
+   "teks": "Busy traditional wet market in Indonesia in the morning: dense crowd murmur of many people, vendors calling far away, plastic bags rustling, metal scale clinking, a knife chopping on a wooden block, footsteps on wet floor, chickens in cages. Steady ambience recorded from the middle of the market. Voices blend and stay indistinct, no intelligible words, no music."
+  },
+  {
+   "tahap": 2,
+   "nama": "celetuk_anak_ceria",
+   "jenis": "suara",
+   "suara": "d15jrIAARvF899pDoC6T",
+   "teks": "[shouting] Ayo sini! Kejar aku! [laughing] Tunggu, tunggu!"
+  },
+  {
+   "tahap": 2,
+   "nama": "celetuk_anak_damayanti",
+   "jenis": "suara",
+   "suara": "DrldqYsaKOiBNak7yH5o",
+   "teks": "[shouting] Bolanya, bolanya! Giliran aku! [laughing] Curang, ih!"
+  },
+  {
+   "tahap": 2,
+   "nama": "celetuk_anak_alqis",
+   "jenis": "suara",
+   "suara": "XotCjwyXKZut9iYp5lQ8",
+   "teks": "[shouting] Oper sini! Oper! Gol! [laughing] Cepat, sembunyi!"
+  },
+  {
+   "tahap": 2,
+   "nama": "celetuk_pasar_penjual-ratih",
+   "jenis": "suara",
+   "suara": "8EaBLt6quA1SvGZtZvFk",
+   "teks": "[shouting] Sayurnya, Bu, masih segar! Tiga ikat lima ribu! Boleh, dipilih!"
+  },
+  {
+   "tahap": 2,
+   "nama": "celetuk_pasar_pembeli-ningsih",
+   "jenis": "suara",
+   "suara": "bJDJ2culDF5curzpPboT",
+   "teks": "Berapa sekilo? Aduh, mahal amat. Dua puluh ribu saja, ya?"
+  },
+  {
+   "tahap": 2,
+   "nama": "celetuk_pasar_penjual-putra",
+   "jenis": "suara",
+   "suara": "RWiGLY9uXI70QL540WNd",
+   "teks": "[shouting] Ikan, ikan segar! Belum bisa, Bu, modalnya segitu."
+  }
+ ]
+}
