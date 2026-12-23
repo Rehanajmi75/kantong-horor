@@ -1,0 +1,18 @@
+{
+  "maks_kredit": 240,
+  "model": "eleven_text_to_sound_v3",
+  "efek": [
+    {
+      "nama": "S8_tawa_samar_v2a",
+      "durasi": 2.9,
+      "pengaruh": 0.6,
+      "prompt": "A single small child, about five years old, giggling softly and playfully, heard faintly from far away outdoors at night. High-pitched, light, breathy little giggle with a gentle natural echo, then quiet. Only child giggles: no words, no speech, no adult voice, no music."
+    },
+    {
+      "nama": "S8_tawa_samar_v2b",
+      "durasi": 2.9,
+      "pengaruh": 0.6,
+      "prompt": "A little girl's quiet, secretive giggle, two short high-pitched bursts, coming from somewhere among trees in the dark, distant and slightly muffled, then silence. Eerie but innocent. Only child giggles: no words, no speech, no adult voice, no music."
+    }
+  ]
+}

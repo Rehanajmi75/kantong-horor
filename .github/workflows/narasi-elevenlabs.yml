@@ -14,9 +14,9 @@ on:
         description: "Nomor episode, contoh ep02"
         required: true
       mode:
-        description: "sampel (sekitar 5 detik, untuk memilih suara), penuh (narasi utuh), atau cari (daftar suara, tanpa kredit)"
+        description: "sampel (sekitar 5 detik, untuk memilih suara), penuh (narasi utuh), cari (daftar suara, tanpa kredit), efek-cek (cek kunci API, tanpa kredit), atau efek (efek suara dari epXX_sfx.json)"
         type: choice
-        options: [sampel, penuh, cari]
+        options: [sampel, penuh, cari, efek-cek, efek]
         default: sampel
       voice_id:
         description: "ID suara ElevenLabs. Mode sampel: kosong = Meraki dan Naya, atau maksimal 3 ID dipisah koma"
@@ -46,6 +46,10 @@ jobs:
           VOICE_ID: ${{ inputs.voice_id }}
           MODEL_ID: ${{ inputs.model_id }}
         run: |
+          case "$MODE" in efek*)
+            python3 scripts/sfx_elevenlabs.py --episode "$EPISODE" --mode "$MODE" --out out
+            exit ;;
+          esac
           python3 scripts/narasi_elevenlabs.py \
             --episode "$EPISODE" --mode "$MODE" \
             --voice-id "$VOICE_ID" --model "$MODEL_ID" --out out
@@ -57,5 +61,7 @@ jobs:
             out/*.wav
             out/*.srt
             out/*_jeda.txt
+            out/*.mp3
+            out/laporan.json
           retention-days: 7
           if-no-files-found: error
