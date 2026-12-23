@@ -5,6 +5,7 @@
 - Waktu Kalimat (dari Gemini): `epXX_jeda.txt`, `epXX_narasi.srt`
 - Suara narator: [nama suara TTS Gemini dan pengaturannya, diisi Gemini]
 - Jumlah CS: [sesuai peta jeda narasi]
+- Pembuka Peta (wajib, Modul B bagian 7): label `EPISODE XX: [PROVINSI]`, titik [nama tempat] ([bujur], [lintang])
 - Estimasi Kredit Flow: [jumlah CS HERO] × 10 = [XX] kredit
 
 ## Style Bible Singkat
@@ -13,7 +14,8 @@
 ## Peta & Penilaian Cutscene
 | CS | Rentang Narasi | Durasi | Kategori | File Gambar / Klip | Alasan & Fokus Gerakan | Subtitle (di atas 160 px) |
 |---|---|---|---|---|---|---|
-| 01 | 0.0–... | [dtk] | ATMOSFER / HERO | `CS01_ATMOSFER.png` | ... | ... |
+| 00 | 0.0–... | [5–7 dtk] | PETA (wajib) | `CS00_PETA.mp4` | Zoom in terus dari peta Indonesia ke titik lokasi | [kalimat pertama] |
+| 01 | ... | [dtk] | ATMOSFER / HERO | `CS01_ATMOSFER.png` | ... | ... |
 
 ## Prompt Image-to-Video (Khusus CS HERO)
 - **CS XX (uji pertama):** [Rumus 5 unsur]

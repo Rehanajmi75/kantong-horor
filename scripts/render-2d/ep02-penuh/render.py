@@ -29,6 +29,8 @@ def fmask(a,b,k=1.,extra=0): return f32(np.clip(blur(ss(a,a+150,Y)*(1-.55*ss(b,b
 # kamera: (cx,cy,z) awal dan akhir; sway: cx,cy,R,amp,laju,fase,mask
 def D(**k): return k
 def build(n):
+    if n=='peta':
+        sys.path.insert(0,'../peta'); from petascene import Peta; return D(n=n,peta=Peta('../peta/peta.json',F1,F2),dust=.5)
     im=f32(load(f'CS{n}.png' if n in('03','05','06','10','11') else f'../in/CS{n}.png')); c=D(im=im,sky=Z,skya=0.,skyv=-13.,fc=(.47,.54,.62),fa=(.5,.34),v=(30.,-52.),par=(-30,8),g=lambda e,t:(1,1,1),jig=lambda t,l:[],lights=lambda t,l:[],beam=lambda t,l:[],amp=lambda t,l,i:1.,shadow=None,dust=1.,sway=[])
     bel=[(900,850,620,17,.95,0.,Bm(800,520,480,470)*(1-ss(820,980,Y))),(668,985,330,9,1.2,1.7,Bm(570,900,270,270,s=18)*(1-ss(960,1060,Y))),(790,1290,150,5,1.4,.6,Bm(800,1310,150,100,s=14)),
          (118,770,110,5,1.1,2.2,Bm(118,770,110,85,s=10)),(273,865,70,3,1.3,.4,Bm(273,865,65,50,s=8))]
@@ -93,6 +95,7 @@ def build(n):
         c.update(depth=dep,sky=skymask(im,900,(.02,.07)),skya=.5,sway=bel,cam=((640,930,1.30),(540,960,1.03)),fm=fmask(1000,1500,1,.5*ell(330,1150,520,90)),fc=(.66,.71,.75),amp=lambda t,l,i:.8,g=lambda e,t:(.98-.10*e,)*3)
     c['depth']=f32(c['depth']); c['sway']=[s[:6]+(f32(s[6]),) for s in c['sway']]; c['n']=n; return c
 def frame(c,t,l,o):
+    if c['n']=='peta': return c['peta'].frame(t,o)
     e=float(np.clip(t/l['T'],0,1)); e=.5*e+.5*(e*e*(3-2*e)); s=S(); (x0,y0,z0),(x1,y1,z1)=c['cam']
     s.im,s.depth,s.sky,s.fm=map(P,(c['im'],c['depth'],c['sky'],c['fm'])); z=z0*(z1/z0)**e; s.z=z; s.t=t+l['ph']
     s.hx,s.hy=2.2*sn(t*.7)+1.2*sn(t*1.63+1),1.8*sn(t*.55+2)+sn(t*1.41)
@@ -117,7 +120,7 @@ def get(i):
     return cache[i]
 A,Bf=np.zeros((H,W,3),np.float32),np.zeros((H,W,3),np.float32); out=np.zeros((H,W,3),'u1')
 def info(i): 
-    n,a,b=CS[i]; a-=XF/2 if i else 0; b+=XF/2; c=get(i); kk=KEY.get(c.get('key',''),None); return D(T=b-a,a=a,k=(kk-a) if kk else None,ph=i*17.)
+    n,a,b=CS[i]; a-=XF/2 if i else 0; b+=XF/2; c=get(i); kk=KEY.get(c.get('key',''),None); return D(T=b-a,a=a,k=(kk-a) if kk else None,ph=(int(n)-1)*17. if n!='peta' else 0.)
 def shot(t,fr):
     i=max(j for j in range(len(CS)) if t>=CS[j][1]-(XF/2 if j else 0)); mix=0.
     if i and t<CS[i][1]+XF/2: p=i-1; mix=float(ss(-XF/2,XF/2,np.float32(t-CS[i][1]))); l=info(p); frame(get(p),t-l['a'],l,A); l=info(i); frame(get(i),t-l['a'],l,Bf); b=P(Bf)

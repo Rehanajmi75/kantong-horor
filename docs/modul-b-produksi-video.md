@@ -15,7 +15,8 @@ Proses file naskah yang saya lampirkan mengikuti MODUL B berikut:
    menebak), lalu simpan epXX_narasi.wav, epXX_narasi.srt dan epXX_jeda.txt
    di folder Drive episode.
 2. Dari alur cerita dan jeda narasi, petakan titik cutscene (CS). JANGAN
-   mematok jumlah CS secara kaku (misalnya harus 10 CS).
+   mematok jumlah CS secara kaku (misalnya harus 10 CS). Setiap video WAJIB
+   dibuka dengan animasi peta lokasi sesuai bagian 7 (CS00_PETA).
 3. Nilai setiap CS satu per satu:
    - [HERO — Google Flow]: CS yang membutuhkan gerakan objek/karakter asli
      agar dampak cerita/horornya maksimal (contoh: hantu melayang, rambut
@@ -64,7 +65,7 @@ Proses file naskah yang saya lampirkan mengikuti MODUL B berikut:
    * `epXX_jeda.txt` — satu baris per kalimat: `no | paragraf | mulai | selesai | jeda | kalimat` (detik, 2 desimal).
 
 2. **Petakan Titik Cutscene (CS)**\
-   Tandai di mana pergantian lokasi, emosi, atau informasi membutuhkan CS baru berdasarkan cerita dan ritme audio. **Jumlah CS sepenuhnya fleksibel mengikuti naskah.**
+   Tandai di mana pergantian lokasi, emosi, atau informasi membutuhkan CS baru berdasarkan cerita dan ritme audio. **Jumlah CS sepenuhnya fleksibel mengikuti naskah.** Satu-satunya yang tetap: setiap video dibuka dengan `CS00_PETA` (Pembuka Peta Lokasi, bagian 7).
 3. **Nilai Kategori Tiap CS (HERO vs ATMOSFER)**
 
 | Kategori | Ciri-ciri CS | Metode Pembuatan | Biaya (Estimasi) |
@@ -136,7 +137,8 @@ Proses file naskah yang saya lampirkan mengikuti MODUL B berikut:
 ## Peta & Penilaian Cutscene
 | CS | Rentang Narasi | Durasi | Kategori | File Gambar / Klip | Alasan & Fokus Gerakan | Subtitle (di atas 160 px) |
 |---|---|---|---|---|---|---|
-| 01 | 0.0–... | [dtk] | ATMOSFER / HERO | `CS01_ATMOSFER.png` | ... | ... |
+| 00 | 0.0–... | [5–7 dtk] | PETA (wajib, bagian 7) | `CS00_PETA.mp4` | Zoom in terus dari peta Indonesia ke [titik lokasi] | [kalimat pertama] |
+| 01 | ... | [dtk] | ATMOSFER / HERO | `CS01_ATMOSFER.png` | ... | ... |
 
 ## Prompt Image-to-Video (Khusus CS HERO)
 - **CS XX (uji pertama):** [Rumus 5 unsur]
@@ -188,3 +190,23 @@ Untuk sementara Gemini membuat `epXX_final.mp4` yang memenuhi seluruh bagian ini
 | **Waktu Kalimat (`epXX_jeda.txt`, `epXX_narasi.srt`, dari Gemini)** | Teks UTF-8: detik mulai, selesai dan jeda tiap kalimat; SRT satu cue per kalimat |
 | **Klip CS HERO (`CSXX_HERO_flow.mp4`)** | Vertikal **9:16**, **suara bawaan dimatikan**, durasi ≥ durasi segmen narasinya |
 | **Klip CS ATMOSFER (`CSXX_ATMOSFER.mp4`)** | Vertikal **9:16**, **24 fps**, durasi persis mengikuti rentang segmen narasinya |
+
+---
+
+## 7. Komponen Wajib: Pembuka Peta Lokasi (`CS00_PETA`)
+
+Berlaku untuk **setiap episode** (keputusan Raihan, 23 Des 2026). Acuannya potongan awal video ep01.
+
+| Unsur | Aturan |
+| --- | --- |
+| **Letak** | Paling awal video, mulai detik 0. |
+| **Durasi** | Sekitar 5–7 detik, lalu *cross-fade* 0,5–0,7 dtk ke CS01. |
+| **Gerak kamera** | **Zoom in terus tanpa berhenti** dari peta seluruh Indonesia sampai ke titik lokasi cerita. Bukan gambar diam dan bukan potongan antar gambar. |
+| **Titik lokasi** | Terlihat sejak peta Indonesia tampil, berdenyut, dengan cahaya merah di daerahnya. Nama tempat muncul di dekat titik saat kamera mendekat. |
+| **Bentuk pulau, batas, titik** | Harus benar: digambar dari **data peta asli berlisensi bebas**, bukan gambar AI. Gunung, sungai, hutan, dan ombak boleh digambar sebagai hiasan di atasnya. |
+| **Gaya** | Peta tinta kuno: tanah cokelat kehijauan, gunung dan hutan garis tinta, garis pantai hitam dengan garis ombak, laut biru gelap berkabut, tepi layar menggelap. |
+| **Label** | Kotak gelap bersudut bulat, garis tepi merah, huruf tebal krem: `EPISODE XX: NAMA PROVINSI`. Cek ejaannya. |
+| **Narasi dan subtitle** | Narasi tetap berjalan di atas peta mulai kalimat pertama. Naskah dan rekaman narasi tidak diubah. Label diletakkan di bawah subtitle, tidak bertumpuk, dan tetap di dalam zona aman 160 px. |
+| **Biaya** | 0 kredit (render lokal). |
+
+**Alat siap pakai:** berkas channel `kantong-horor/peta/`, skrip teksnya di `scripts/peta-pembuka/`. Untuk episode baru, salin `peta-ep02.json`, ganti `nama`, `label`, `nama_titik`, dan `titik` (bujur, lintang), lalu jalankan `python3 peta_klip.py peta-epXX.json CS00_PETA.mp4`.

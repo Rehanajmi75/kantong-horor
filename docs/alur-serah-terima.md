@@ -86,7 +86,7 @@ Kalau ada masalah, status dikembalikan ke tahap sebelumnya dengan catatan di Cat
 
 ## 5. Cek dan Publish (Claude)
 
-1. Claude mengunduh `epXX_final.mp4` dan memeriksanya terhadap Modul B bagian 6: resolusi, fps, codec, durasi cocok dengan narasi, loudness -14 s/d -16 LUFS, narasi dominan, subtitle di zona aman, dan isi narasi sama dengan naskah `LOCKED` (dicocokkan dengan `epXX_narasi.srt`).
+1. Claude mengunduh `epXX_final.mp4` dan memeriksanya terhadap Modul B bagian 6: resolusi, fps, codec, durasi cocok dengan narasi, loudness -14 s/d -16 LUFS, narasi dominan, subtitle di zona aman, video dibuka peta lokasi (Modul B bagian 7), dan isi narasi sama dengan naskah `LOCKED` (dicocokkan dengan `epXX_narasi.srt`).
 2. Kalau ada yang tidak sesuai, Claude menulis temuannya di Catatan Revisi dan mengembalikan status ke `PROSES`. Kalau sesuai, status menjadi `DICEK`.
 3. Claude menyiapkan judul, tag, deskripsi dan analisis hook, lalu mengirim satu batch ke Raihan untuk disetujui (judul, hook, jam tayang). Tidak ada yang tayang sebelum Raihan bilang ya untuk batch itu.
 4. Setelah disetujui, Claude menerbitkan ke YouTube dan Reels, mengisi Link Tayang, dan mengubah status menjadi `TERBIT`.
