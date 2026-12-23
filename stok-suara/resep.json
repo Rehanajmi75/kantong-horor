@@ -1,9 +1,9 @@
 {
  "maks_kredit": 1000,
- "sudah_terpakai": 0.0,
- "kredit_efek_per_detik": 40.0,
+ "sudah_terpakai": 230.0,
+ "kredit_efek_per_detik": 10.0,
  "model_suara": "eleven_v3",
- "tahap_aktif": 1,
+ "tahap_aktif": 2,
  "item": [
   {
    "tahap": 1,
@@ -24,7 +24,7 @@
    "tahap": 2,
    "nama": "mentah_anak-main-kampung_b",
    "jenis": "efek",
-   "durasi": 15,
+   "durasi": 20,
    "pengaruh": 0.5,
    "teks": "Quiet rural Southeast Asian village before dusk, a handful of small children playing chase in the distance: giggles, short excited squeals, bare feet running, a bicycle bell once, evening birds and early crickets, soft wind. Steady natural outdoor ambience. Voices far and indistinct, no intelligible words, no adults, no music."
   },
