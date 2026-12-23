@@ -4,6 +4,7 @@
 Mode:
   stok-cari   tanpa kredit: daftar suara berbahasa Indonesia di Voice Library.
   stok-ambil  tanpa kredit: ambil ulang MP3 dari artifact run lama (RUN_LAMA).
+  stok-cek    tanpa kredit: pemakaian nyata dari riwayat akun, kalau kunci mengizinkan.
   stok        buat item di stok-suara/resep.json yang "tahap"-nya sama dengan
               "tahap_aktif". Berhenti sebelum melewati "maks_kredit" (dihitung
               dari "sudah_terpakai" + header biaya ElevenLabs).
@@ -80,6 +81,21 @@ def buat(xi):
     return {"item": lap, "total": total}
 
 
+def cek(xi):
+    """Pemakaian nyata dari riwayat (selisih hitungan akun), tanpa kredit."""
+    lap = {}
+    for j in ("/history?page_size=12", "/usage/character-stats?start_unix=1797800000000&end_unix=1798100000000&breakdown_type=product_type"):
+        kode, b, _ = minta(API + j, xi)
+        if kode == 200 and j.startswith("/history"):
+            h = json.loads(b)["history"]
+            dasar = min((x["character_count_change_from"] for x in h), default=0)
+            lap[j] = [[x["date_unix"], x.get("model_id"), x.get("source"),
+                       x["character_count_change_from"] - dasar, x["character_count_change_to"] - dasar] for x in h]
+        else:
+            lap[j] = [kode, b.decode("utf-8", "replace")[:1500]]
+    return lap
+
+
 def ambil():
     kode, b, _ = gh(f"/actions/runs/{os.environ['RUN_LAMA']}/artifacts")
     aid = json.loads(b)["artifacts"][0]["id"]
@@ -92,5 +108,5 @@ def ambil():
 
 mode = sys.argv[1]
 xi = {"xi-api-key": os.environ.get("ELEVENLABS_API_KEY", "")}
-hasil = {"stok-cari": lambda: cari(xi), "stok": lambda: buat(xi), "stok-ambil": ambil}[mode]()
+hasil = {"stok-cari": lambda: cari(xi), "stok": lambda: buat(xi), "stok-ambil": ambil, "stok-cek": lambda: cek(xi)}[mode]()
 print("::notice title=Stok suara::laporan " + titip(json.dumps(hasil, ensure_ascii=False).encode()))

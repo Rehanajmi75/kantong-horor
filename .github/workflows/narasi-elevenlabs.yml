@@ -16,7 +16,7 @@ on:
       mode:
         description: "sampel (sekitar 5 detik, untuk memilih suara), penuh (narasi utuh), cari (daftar suara, tanpa kredit), efek-cek (cek kunci API, tanpa kredit), atau efek (efek suara dari epXX_sfx.json)"
         type: choice
-        options: [sampel, penuh, cari, efek-cek, efek, stok-cari, stok, stok-ambil]
+        options: [sampel, penuh, cari, efek-cek, efek, stok-cari, stok, stok-ambil, stok-cek]
         default: sampel
       voice_id:
         description: "ID suara ElevenLabs. Mode sampel: kosong = Meraki dan Naya, atau maksimal 3 ID dipisah koma. Mode stok-ambil: nomor run lama"
