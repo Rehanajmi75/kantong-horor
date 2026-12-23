@@ -47,6 +47,7 @@ jobs:
           MODEL_ID: ${{ inputs.model_id }}
         run: |
           case "$MODE" in efek*)
+            python3 -m pip install -q numpy
             python3 scripts/sfx_elevenlabs.py --episode "$EPISODE" --mode "$MODE" --out out
             exit ;;
           esac
