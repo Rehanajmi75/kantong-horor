@@ -4,6 +4,7 @@ Repo naskah dan alur produksi konten cerita horor (Shorts dan video panjang). Re
 
 - [Modul A: Produksi Naskah](docs/modul-a-produksi-naskah.md), dikerjakan Claude
 - [Modul B: Produksi Video](docs/modul-b-produksi-video.md), untuk sementara narasi, ambience, efek dan video final dikerjakan agent Gemini dari naskah LOCKED
+- **[Serah Terima Akun](docs/serah-terima-akun.md)**, baca ini dulu kalau melanjutkan dari akun baru: status sebenarnya, letak file, akses, dan langkah berikutnya
 - [Alur Serah Terima per Episode](docs/alur-serah-terima.md), status, folder Drive dan langkah publish
 - [Stok Suara Latar](stok-suara/daftar-suara.md), suara yang bisa dipakai ulang di episode mana pun, file di Drive `_stok-suara`
 - [Prompt untuk Gemini](docs/prompt-gemini.md), dua prompt yang dipakai ulang tiap episode (tahap 0–4 dan tahap 5–6)

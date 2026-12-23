@@ -2,6 +2,8 @@
 
 Repo ini berisi naskah dan alur produksi konten cerita horor. Repo hanya berisi teks. Video, audio, dan gambar disimpan di Google Drive.
 
+**Melanjutkan dari akun baru atau tanpa riwayat chat?** Baca [docs/serah-terima-akun.md](docs/serah-terima-akun.md) dulu. Di sana ada status sebenarnya per episode, dan pembagian kerja yang terjadi di ep02 (berbeda dari bagian Pembagian Peran di bawah).
+
 ## Abaikan folder archive/
 
 Folder `archive/` berisi konsep produksi video lama yang memakai render lokal. **Jangan dipakai dan jangan diikuti.** Abaikan seluruh isinya.
