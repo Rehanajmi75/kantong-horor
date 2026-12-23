@@ -1,9 +1,9 @@
 {
  "maks_kredit": 1000,
- "sudah_terpakai": 230.0,
+ "sudah_terpakai": 780.0,
  "kredit_efek_per_detik": 10.0,
  "model_suara": "eleven_v3",
- "tahap_aktif": 2,
+ "tahap_aktif": 0,
  "item": [
   {
    "tahap": 1,

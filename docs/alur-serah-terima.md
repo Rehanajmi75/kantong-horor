@@ -15,6 +15,8 @@ Keputusan Raihan 22 Des 2026: untuk sementara Gemini menghasilkan semuanya, nant
 
 Repo ini hanya berisi teks (naskah, sheet produksi, daftar suara, catatan). File video, audio dan gambar disimpan di Google Drive, bukan di repo.
 
+**Stok suara bersama:** suara latar yang bisa dipakai ulang antar episode (anak main, pasar, tawa anak) ada di Drive `kantong-horor/_stok-suara/`. Cek [daftar stok suara](../stok-suara/daftar-suara.md) dulu sebelum mencari atau membuat suara baru, dan catat episode yang memakainya.
+
 ## 1. Struktur Folder per Episode
 
 Repo:
