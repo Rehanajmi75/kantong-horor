@@ -16,10 +16,10 @@ on:
       mode:
         description: "sampel (sekitar 5 detik, untuk memilih suara), penuh (narasi utuh), cari (daftar suara, tanpa kredit), efek-cek (cek kunci API, tanpa kredit), atau efek (efek suara dari epXX_sfx.json)"
         type: choice
-        options: [sampel, penuh, cari, efek-cek, efek]
+        options: [sampel, penuh, cari, efek-cek, efek, stok-cari, stok, stok-ambil]
         default: sampel
       voice_id:
-        description: "ID suara ElevenLabs. Mode sampel: kosong = Meraki dan Naya, atau maksimal 3 ID dipisah koma"
+        description: "ID suara ElevenLabs. Mode sampel: kosong = Meraki dan Naya, atau maksimal 3 ID dipisah koma. Mode stok-ambil: nomor run lama"
         required: false
         default: ""
       model_id:
@@ -28,7 +28,8 @@ on:
         default: eleven_multilingual_v2
 
 permissions:
-  contents: read
+  contents: write  # hanya untuk menitipkan blob audio lepas (mode stok), tanpa commit
+  actions: read
 
 jobs:
   narasi:
@@ -45,8 +46,13 @@ jobs:
           MODE: ${{ inputs.mode }}
           VOICE_ID: ${{ inputs.voice_id }}
           MODEL_ID: ${{ inputs.model_id }}
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_LAMA: ${{ inputs.voice_id }}
         run: |
-          case "$MODE" in efek*)
+          case "$MODE" in stok*)
+            python3 scripts/stok_suara.py "$MODE"
+            exit ;;
+          efek*)
             python3 -m pip install -q numpy
             python3 scripts/sfx_elevenlabs.py --episode "$EPISODE" --mode "$MODE" --out out
             exit ;;
@@ -55,7 +61,7 @@ jobs:
             --episode "$EPISODE" --mode "$MODE" \
             --voice-id "$VOICE_ID" --model "$MODEL_ID" --out out
       - uses: actions/upload-artifact@v4
-        if: inputs.mode != 'cari'
+        if: inputs.mode != 'cari' && !startsWith(inputs.mode, 'stok')
         with:
           name: narasi-${{ inputs.episode }}-${{ inputs.mode }}
           path: |
